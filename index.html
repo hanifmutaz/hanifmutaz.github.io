@@ -6,8 +6,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Hanif Mu’taz | Software Engineering & Manufacturing Digitalization</title>
   <meta name="description" content="Portfolio software engineering, digitalisasi manufaktur, integrasi sistem dan otomasi proses.">
-  <link rel="stylesheet" href="style.css">
-  <link rel="stylesheet" href="hub.css">
+      <meta name="theme-color" content="#0b0f14">
+  <script>document.documentElement.classList.add('js')</script>
   <link rel="icon" href="img/hm.jpg">
   <script src="https://cdn.tailwindcss.com"></script>
   <script>
@@ -71,6 +71,8 @@
       }
     }
   </script>
+  <link rel="stylesheet" href="hub.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 
 <body class="bg-ink-900 text-slate-200 min-h-screen antialiased overflow-x-hidden">
@@ -92,8 +94,8 @@
             <a href="#about" class="navlink">about</a>
             <a href="#skills" class="navlink">skills</a>
             <a href="#projects" class="navlink">projects</a>
-            <a href="lab/" class="navlink">MyLab</a>
-            <a href="notes/" class="navlink">Notes</a>
+            <a href="lab/index.html" class="navlink">MyLab</a>
+            <a href="notes/index.html" class="navlink">Notes</a>
             <a href="#certificates" class="navlink">certificates</a>
             <a href="#experience" class="navlink">experience</a>
             <a href="#contact" class="navlink">contact</a>
@@ -108,7 +110,7 @@
             </a>
           </nav>
           <div class="lg:hidden">
-            <button id="menuBtn" aria-label="toggle menu"
+            <button id="menuBtn" type="button" aria-label="Buka menu" aria-expanded="false" aria-controls="mobileMenu"
               class="rounded-xl border border-white/10 p-2 hover:bg-white/5 transition-all duration-300">
               <svg width="22" height="22" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
                 class="transition-transform duration-300" id="menuIcon">
@@ -123,8 +125,8 @@
             <a href="#about" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">about</a>
             <a href="#skills" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">skills</a>
             <a href="#projects" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">projects</a>
-            <a href="lab/" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">MyLab</a>
-            <a href="notes/" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">Notes</a>
+            <a href="lab/index.html" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">MyLab</a>
+            <a href="notes/index.html" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">Notes</a>
             <a href="#certificates" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">certificates</a>
             <a href="#experience" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">experience</a>
             <a href="#contact" class="navlink px-2 py-2 rounded-lg hover:bg-white/5">contact</a>
@@ -154,7 +156,7 @@
                 class="block bg-gradient-to-r from-accent-400 via-sky-400 to-accent-600 bg-clip-text text-transparent animate-fadeInUp">Noor
                 Afiyf</span>
             </h1>
-            <p class="mt-4 max-w-xl text-slate-400 text-sm sm:text-base animate-fadeInUp text-justify">Software Engineer | Manufacturing Digitalization | System Integration. Mengembangkan aplikasi internal dan mengintegrasikan data untuk kebutuhan operasional manufaktur.</p>
+            <p class="mt-4 max-w-xl text-slate-400 text-sm sm:text-base animate-fadeInUp sm:text-justify">Software Engineer | Manufacturing Digitalization | System Integration. Mengembangkan aplikasi internal dan mengintegrasikan data untuk kebutuhan operasional manufaktur.</p>
             <div class="mt-6 flex flex-wrap items-center gap-3 animate-fadeInUp">
               <a href="#projects"
                 class="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/5 px-4 py-2 hover:bg-white/10 transition-all duration-300 hover:scale-105">
@@ -169,7 +171,7 @@
                 class="inline-flex items-center gap-2 rounded-xl bg-accent-500 px-4 py-2 font-medium text-ink-900 hover:bg-accent-400 transition-all duration-300 hover:scale-105 hover:shadow-lg hover:shadow-accent-500/25">Hubungi
                 Saya</a>
               <a href="https://drive.google.com/file/d/1JRWMyftqHYToigmqVrvD4gVPxYceJaZ4/view?usp=sharing"
-                target="_blank"
+                target="_blank" rel="noopener noreferrer"
                 class="inline-flex items-center gap-2 rounded-xl border border-white/10 px-4 py-2 hover:bg-white/5 transition-all duration-300 hover:scale-105">
                 View CV (existing link)
                 <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"
@@ -198,7 +200,7 @@
             </div>
           </div>
           <div class="relative animate-fadeInRight">
-            <div class="absolute -inset-6 -z-10 rounded-3xl bg-glow blur-2xl opacity-70 animate-float"></div>
+            <div class="absolute inset-x-0 -inset-y-6 sm:-inset-6 -z-10 rounded-3xl bg-glow blur-2xl opacity-70 animate-float"></div>
             <div
               class="rounded-3xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-700 p-6 shadow-soft hover:shadow-2xl transition-all duration-500 hover:scale-[1.02]">
               <div class="flex items-center gap-4">
@@ -231,7 +233,7 @@
                 </div>
               </div>
               <div class="mt-6 flex items-center gap-3">
-                <a href="https://github.com/hanifmutaz" target="_blank"
+                <a href="https://github.com/hanifmutaz" target="_blank" rel="noopener noreferrer"
                   class="rounded-xl border border-white/10 p-2 hover:bg-white/5 transition-all duration-300 hover:scale-110"
                   aria-label="github">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
@@ -240,7 +242,7 @@
                       d="M12 2C6.48 2 2 6.58 2 12.26c0 4.52 2.87 8.35 6.84 9.7.5.1.68-.22.68-.48 0-.24-.01-.87-.01-1.7-2.78.62-3.37-1.36-3.37-1.36-.46-1.2-1.12-1.52-1.12-1.52-.92-.64.07-.63.07-.63 1.02.07 1.55 1.07 1.55 1.07.9 1.57 2.36 1.12 2.94.86.09-.67.35-1.12.63-1.38-2.22-.26-4.56-1.14-4.56-5.06 0-1.12.39-2.03 1.03-2.75-.1-.25-.45-1.3.1-2.7 0 0 .84-.27 2.75 1.05a9.2 9.2 0 0 1 5 0c1.91-1.32 2.75-1.05 2.75-1.05.55 1.4.2 2.45.1 2.7.65.72 1.03 1.63 1.03 2.75 0 3.93-2.34 4.79-4.57 5.05.36.32.68.93.68 1.88 0 1.36-.01 2.45-.01 2.79 0 .27.18.59.69.49A10.03 10.03 0 0 0 22 12.26C22 6.58 17.52 2 12 2Z" />
                   </svg>
                 </a>
-                <a href="https://www.linkedin.com/in/hanifmutaz" target="_blank"
+                <a href="https://www.linkedin.com/in/hanifmutaz" target="_blank" rel="noopener noreferrer"
                   class="rounded-xl border border-white/10 p-2 hover:bg-white/5 transition-all duration-300 hover:scale-110"
                   aria-label="linkedin">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"
@@ -273,15 +275,7 @@
     <section id="skills" class="py-16 sm:py-20"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 class="text-2xl font-semibold section-fade">Skills</h2><div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3"><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Software Development</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">React</span><span class="pill">TypeScript</span><span class="pill">JavaScript</span><span class="pill">HTML</span><span class="pill">CSS</span><span class="pill">Vite</span><span class="pill">Node.js</span><span class="pill">Express</span><span class="pill">PHP</span><span class="pill">Hapi</span><span class="pill">REST API</span><span class="pill">Modular architecture</span><span class="pill">Refactoring</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Database &amp; Integration</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">PostgreSQL</span><span class="pill">MySQL</span><span class="pill">SQL Server</span><span class="pill">SQLite</span><span class="pill">SQL</span><span class="pill">CRUD</span><span class="pill">Stored procedure</span><span class="pill">Migration</span><span class="pill">Data mapping</span><span class="pill">Validation</span><span class="pill">Synchronization</span><span class="pill">Data quality</span><span class="pill">phpMyAdmin</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Application Security</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">Authentication</span><span class="pill">Authorization</span><span class="pill">RBAC</span><span class="pill">Location-based isolation</span><span class="pill">Session management</span><span class="pill">CSRF</span><span class="pill">Credential management</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Testing &amp; Version Control</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">Automated testing</span><span class="pill">API testing</span><span class="pill">Regression testing</span><span class="pill">Git</span><span class="pill">GitHub</span><span class="pill">Merge conflict resolution</span><span class="pill">Patch management</span><span class="pill">Postman</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">UI &amp; Dashboard</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">Responsive web design</span><span class="pill">KPI visualization</span><span class="pill">iPad kiosk</span><span class="pill">Usability</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Manufacturing Systems</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">ConMas i-Reporter</span><span class="pill">Production monitoring</span><span class="pill">Plan vs Actual</span><span class="pill">Bekidoritsu</span><span class="pill">Stop time</span><span class="pill">Preventive maintenance</span><span class="pill">Asset management</span><span class="pill">Barcode traceability</span><span class="pill">SPC</span><span class="pill">CMK</span><span class="pill">Xbar-R</span><span class="pill">PCN</span><span class="pill">QMS</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Infrastructure</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">Windows</span><span class="pill">Linux</span><span class="pill">Ubuntu Server</span><span class="pill">Nginx</span><span class="pill">SSH</span><span class="pill">SSL/TLS</span><span class="pill">OpenSSL</span><span class="pill">Cloudflare Tunnel</span><span class="pill">VirtualBox</span><span class="pill">Backup &amp; recovery</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Networking</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">TCP/IP</span><span class="pill">LAN</span><span class="pill">DNS</span><span class="pill">DHCP</span><span class="pill">SMB</span><span class="pill">Wireshark</span><span class="pill">Cisco Packet Tracer</span><span class="pill">BGP (lab)</span><span class="pill">EIGRP (lab)</span><span class="pill">VLAN (lab)</span><span class="pill">Static routing (lab)</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Automation &amp; Office</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">Excel VBA</span><span class="pill">XLOOKUP</span><span class="pill">LET</span><span class="pill">Named Range</span><span class="pill">PDF export</span><span class="pill">Bash</span><span class="pill">PowerShell/CMD</span><span class="pill">Word</span><span class="pill">PowerPoint</span><span class="pill">Canva</span><span class="pill">Outlook</span></div></div><div class="rounded-2xl border border-white/10 bg-white/5 p-5 section-fade"><h3 class="font-medium">Analysis &amp; Documentation</h3><div class="mt-3 flex flex-wrap gap-2 text-sm"><span class="pill">Requirement analysis</span><span class="pill">Business process analysis</span><span class="pill">Technical documentation</span><span class="pill">User support</span></div></div></div><h3 class="mt-8 font-semibold">Soft Skills</h3><div class="mt-3 flex flex-wrap gap-2"><span class="pill">Analytical thinking</span><span class="pill">Problem solving</span><span class="pill">Attention to detail</span><span class="pill">Technical communication</span><span class="pill">Cross-functional collaboration</span><span class="pill">Vendor coordination</span><span class="pill">System ownership</span><span class="pill">Time management</span><span class="pill">Task prioritization</span><span class="pill">Adaptability</span><span class="pill">Independent learning</span><span class="pill">Continuous improvement</span></div></div></section>
 
     <!-- Projects -->
-    <section id="projects" class="py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p class="eyebrow">WHAT I BUILD</p><h2 class="text-2xl font-semibold">Engineering Projects</h2><div class="hub-grid mt-6"><article class="hub-card" data-search="Production Dashboard – Production Department Data produksi lintas lokasi perlu dirangkum tanpa membuka laporan satu per satu. Integrasi ConMas dan aplikasi web dipilih untuk menggunakan kembali data yang sudah dicatat. Dashboard menyediakan Plan vs Actual, gap, ranking, analisis per line dan export laporan; akses lokasi dibatasi sesuai peran. React TypeScript Node.js Express PostgreSQL ConMas" data-category="Manufacturing"><small>Manufacturing</small><h3>Production Dashboard – Production Department</h3><p>Data produksi lintas lokasi perlu dirangkum tanpa membuka laporan satu per satu. Integrasi ConMas dan aplikasi web dipilih untuk menggunakan kembali data yang sudah dicatat. Dashboard menyediakan Plan vs Actual, gap, ranking, analisis per line dan export laporan; akses lokasi dibatasi sesuai peran.</p><div class="hub-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>ConMas</span></div><a class="hub-link" href="projects/production-dashboard-production-department.html">Read details →</a></article><article class="hub-card" data-search="Production Dashboard – Molding Tim Molding membutuhkan informasi per mesin yang mudah dibaca di area kerja. Data i-Reporter digunakan kembali melalui integrasi database, dengan tampilan kiosk landscape untuk iPad. Aplikasi menyediakan KPI, output, shift dan stop time; kesegaran informasi mengikuti input dan sinkronisasi laporan. React TypeScript Node.js PostgreSQL ConMas" data-category="Manufacturing"><small>Manufacturing</small><h3>Production Dashboard – Molding</h3><p>Tim Molding membutuhkan informasi per mesin yang mudah dibaca di area kerja. Data i-Reporter digunakan kembali melalui integrasi database, dengan tampilan kiosk landscape untuk iPad. Aplikasi menyediakan KPI, output, shift dan stop time; kesegaran informasi mengikuti input dan sinkronisasi laporan.</p><div class="hub-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>ConMas</span></div><a class="hub-link" href="projects/production-dashboard-molding.html">Read details →</a></article><article class="hub-card" data-search="iPad Asset Management System Pengelolaan perangkat produksi membutuhkan pencatatan lifecycle, pengguna dan kelengkapan yang terpusat. Aplikasi web dikembangkan agar informasi perangkat, histori dan akses dapat dikelola dalam satu sistem. Web application Asset management RBAC" data-category="Manufacturing"><small>Manufacturing</small><h3>iPad Asset Management System</h3><p>Pengelolaan perangkat produksi membutuhkan pencatatan lifecycle, pengguna dan kelengkapan yang terpusat. Aplikasi web dikembangkan agar informasi perangkat, histori dan akses dapat dikelola dalam satu sistem.</p><div class="hub-tags"><span>Web application</span><span>Asset management</span><span>RBAC</span></div><a class="hub-link" href="projects/ipad-asset-management-system.html">Read details →</a></article><article class="hub-card" data-search="Preventive Maintenance Monitoring Pencatatan shot count dan jadwal PM berbasis spreadsheet membutuhkan rekap berulang. Aplikasi web mengagregasi counter lintas CL dan menghitung jadwal mingguan serta bulanan, sehingga status part dan kebutuhan maintenance dapat dipantau. React Express PostgreSQL" data-category="Manufacturing"><small>Manufacturing</small><h3>Preventive Maintenance Monitoring</h3><p>Pencatatan shot count dan jadwal PM berbasis spreadsheet membutuhkan rekap berulang. Aplikasi web mengagregasi counter lintas CL dan menghitung jadwal mingguan serta bulanan, sehingga status part dan kebutuhan maintenance dapat dipantau.</p><div class="hub-tags"><span>React</span><span>Express</span><span>PostgreSQL</span></div><a class="hub-link" href="projects/preventive-maintenance-monitoring.html">Read details →</a></article></div><a class="hub-link" href="projects/">Explore all projects →</a></div></section><section id="lab" class="py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p class="eyebrow">WHAT I EXPLORE</p><h2 class="text-2xl font-semibold">MyLab</h2><p class="lead">Build. Break. Learn. Repeat.</p><div class="hub-grid"><article class="hub-card" data-search="Network Infrastructure Simulation &amp; Configuration Untuk memahami routing dan segmentasi tanpa mengganggu jaringan operasional, saya menggunakan Cisco Packet Tracer. Praktik mencakup BGP, EIGRP, static routing dan VLAN untuk menguji konfigurasi dalam lingkungan simulasi. Independent lab Cisco Packet Tracer Routing VLAN" data-category="Network"><small>Network</small><h3>Network Infrastructure Simulation &amp; Configuration</h3><p>Untuk memahami routing dan segmentasi tanpa mengganggu jaringan operasional, saya menggunakan Cisco Packet Tracer. Praktik mencakup BGP, EIGRP, static routing dan VLAN untuk menguji konfigurasi dalam lingkungan simulasi.</p><div class="hub-tags"><span>Independent lab</span><span>Cisco Packet Tracer</span><span>Routing</span><span>VLAN</span></div><a class="hub-link" href="lab/network-infrastructure-simulation-configuration.html">Read details →</a></article><article class="hub-card" data-search="Linux Server Administration &amp; Web Deployment Lingkungan virtual dipilih untuk mempelajari deployment dan administrasi server secara terpisah dari sistem produksi. Praktik mencakup Ubuntu Server, Samba, SSH, Nginx, SSL, DNS internal, MySQL dan phpMyAdmin serta pengujian deployment web. Independent lab Ubuntu Nginx OpenSSL MySQL" data-category="Infrastructure"><small>Infrastructure</small><h3>Linux Server Administration &amp; Web Deployment</h3><p>Lingkungan virtual dipilih untuk mempelajari deployment dan administrasi server secara terpisah dari sistem produksi. Praktik mencakup Ubuntu Server, Samba, SSH, Nginx, SSL, DNS internal, MySQL dan phpMyAdmin serta pengujian deployment web.</p><div class="hub-tags"><span>Independent lab</span><span>Ubuntu</span><span>Nginx</span><span>OpenSSL</span><span>MySQL</span></div><a class="hub-link" href="lab/linux-server-administration-web-deployment.html">Read details →</a></article><article class="hub-card" data-search="Windows Share Wizard script &amp; panduan cepat buat setup sharing folder
-                windows (user,
-                permission, smb). powershell smb doc" data-category="Infrastructure"><small>Infrastructure</small><h3>Windows Share Wizard</h3><p>script &amp; panduan cepat buat setup sharing folder
-                windows (user,
-                permission, smb).</p><div class="hub-tags"><span>powershell</span><span>smb</span><span>doc</span></div><a class="hub-link" href="lab/windows-share-wizard.html">Read details →</a></article><article class="hub-card" data-search="Infra Lab Mini Pengujian topologi virtual menggunakan VirtualBox:
-                virtual router,
-                file server (Ubuntu), dan client Windows, untuk memahami alur jaringan dan file sharing. virtualbox ubuntu-server windows-client SSH SSL docs" data-category="Infrastructure"><small>Infrastructure</small><h3>Infra Lab Mini</h3><p>Pengujian topologi virtual menggunakan VirtualBox:
-                virtual router,
-                file server (Ubuntu), dan client Windows, untuk memahami alur jaringan dan file sharing.</p><div class="hub-tags"><span>virtualbox</span><span>ubuntu-server</span><span>windows-client</span><span>SSH</span><span>SSL</span><span>docs</span></div><a class="hub-link" href="lab/infra-lab-mini.html">Read details →</a></article></div><a class="hub-link" href="lab/">Explore MyLab →</a></div></section><section class="py-12"><div class="mx-auto max-w-7xl px-4"><h2 class="text-2xl font-semibold">Engineering Notes</h2><p>Design decisions and technical learning.</p><a class="hub-link" href="notes/">Read notes →</a></div></section>
+    <section id="projects" class="py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p class="eyebrow">WHAT I BUILD</p><h2 class="text-2xl font-semibold">Engineering Projects</h2><div class="hub-grid mt-6"><article class="hub-card" data-search="Production Dashboard – Production Department Data produksi lintas lokasi perlu dirangkum tanpa membuka laporan satu per satu. Integrasi ConMas dan aplikasi web dipilih untuk menggunakan kembali data yang sudah dicatat. Dashboard menyediakan Plan vs Actual, gap, ranking, analisis per line dan export laporan; akses lokasi dibatasi sesuai peran. React TypeScript Node.js Express PostgreSQL ConMas" data-category="Manufacturing"><small>Manufacturing</small><h3>Production Dashboard – Production Department</h3><p>Data produksi lintas lokasi perlu dirangkum tanpa membuka laporan satu per satu. Integrasi ConMas dan aplikasi web dipilih untuk menggunakan kembali data yang sudah dicatat. Dashboard menyediakan Plan vs Actual, gap, ranking, analisis per line dan export laporan; akses lokasi dibatasi sesuai peran.</p><div class="hub-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>Express</span><span>PostgreSQL</span><span>ConMas</span></div><a class="hub-link" href="projects/production-dashboard-production-department.html">Read details →</a></article><article class="hub-card" data-search="Production Dashboard – Molding Tim Molding membutuhkan informasi per mesin yang mudah dibaca di area kerja. Data i-Reporter digunakan kembali melalui integrasi database, dengan tampilan kiosk landscape untuk iPad. Aplikasi menyediakan KPI, output, shift dan stop time; kesegaran informasi mengikuti input dan sinkronisasi laporan. React TypeScript Node.js PostgreSQL ConMas" data-category="Manufacturing"><small>Manufacturing</small><h3>Production Dashboard – Molding</h3><p>Tim Molding membutuhkan informasi per mesin yang mudah dibaca di area kerja. Data i-Reporter digunakan kembali melalui integrasi database, dengan tampilan kiosk landscape untuk iPad. Aplikasi menyediakan KPI, output, shift dan stop time; kesegaran informasi mengikuti input dan sinkronisasi laporan.</p><div class="hub-tags"><span>React</span><span>TypeScript</span><span>Node.js</span><span>PostgreSQL</span><span>ConMas</span></div><a class="hub-link" href="projects/production-dashboard-molding.html">Read details →</a></article><article class="hub-card" data-search="iPad Asset Management System Pengelolaan perangkat produksi membutuhkan pencatatan lifecycle, pengguna dan kelengkapan yang terpusat. Aplikasi web dikembangkan agar informasi perangkat, histori dan akses dapat dikelola dalam satu sistem. Web application Asset management RBAC" data-category="Manufacturing"><small>Manufacturing</small><h3>iPad Asset Management System</h3><p>Pengelolaan perangkat produksi membutuhkan pencatatan lifecycle, pengguna dan kelengkapan yang terpusat. Aplikasi web dikembangkan agar informasi perangkat, histori dan akses dapat dikelola dalam satu sistem.</p><div class="hub-tags"><span>Web application</span><span>Asset management</span><span>RBAC</span></div><a class="hub-link" href="projects/ipad-asset-management-system.html">Read details →</a></article><article class="hub-card" data-search="Preventive Maintenance Monitoring Pencatatan shot count dan jadwal PM berbasis spreadsheet membutuhkan rekap berulang. Aplikasi web mengagregasi counter lintas CL dan menghitung jadwal mingguan serta bulanan, sehingga status part dan kebutuhan maintenance dapat dipantau. React Express PostgreSQL" data-category="Manufacturing"><small>Manufacturing</small><h3>Preventive Maintenance Monitoring</h3><p>Pencatatan shot count dan jadwal PM berbasis spreadsheet membutuhkan rekap berulang. Aplikasi web mengagregasi counter lintas CL dan menghitung jadwal mingguan serta bulanan, sehingga status part dan kebutuhan maintenance dapat dipantau.</p><div class="hub-tags"><span>React</span><span>Express</span><span>PostgreSQL</span></div><a class="hub-link" href="projects/preventive-maintenance-monitoring.html">Read details →</a></article></div><a class="hub-link" href="projects/index.html">Explore all projects →</a></div></section><section id="lab" class="py-16"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><p class="eyebrow">WHAT I EXPLORE</p><h2 class="text-2xl font-semibold">MyLab</h2><p class="lead">Build. Break. Learn. Repeat.</p><div class="hub-grid"><article class="hub-card" data-search="Network Infrastructure Simulation &amp; Configuration Untuk memahami routing dan segmentasi tanpa mengganggu jaringan operasional, saya menggunakan Cisco Packet Tracer. Praktik mencakup BGP, EIGRP, static routing dan VLAN untuk menguji konfigurasi dalam lingkungan simulasi. Independent lab Cisco Packet Tracer Routing VLAN" data-category="Network"><small>Network</small><h3>Network Infrastructure Simulation &amp; Configuration</h3><p>Untuk memahami routing dan segmentasi tanpa mengganggu jaringan operasional, saya menggunakan Cisco Packet Tracer. Praktik mencakup BGP, EIGRP, static routing dan VLAN untuk menguji konfigurasi dalam lingkungan simulasi.</p><div class="hub-tags"><span>Independent lab</span><span>Cisco Packet Tracer</span><span>Routing</span><span>VLAN</span></div><a class="hub-link" href="lab/network-infrastructure-simulation-configuration.html">Read details →</a></article><article class="hub-card" data-search="Linux Server Administration &amp; Web Deployment Lingkungan virtual dipilih untuk mempelajari deployment dan administrasi server secara terpisah dari sistem produksi. Praktik mencakup Ubuntu Server, Samba, SSH, Nginx, SSL, DNS internal, MySQL dan phpMyAdmin serta pengujian deployment web. Independent lab Ubuntu Nginx OpenSSL MySQL" data-category="Infrastructure"><small>Infrastructure</small><h3>Linux Server Administration &amp; Web Deployment</h3><p>Lingkungan virtual dipilih untuk mempelajari deployment dan administrasi server secara terpisah dari sistem produksi. Praktik mencakup Ubuntu Server, Samba, SSH, Nginx, SSL, DNS internal, MySQL dan phpMyAdmin serta pengujian deployment web.</p><div class="hub-tags"><span>Independent lab</span><span>Ubuntu</span><span>Nginx</span><span>OpenSSL</span><span>MySQL</span></div><a class="hub-link" href="lab/linux-server-administration-web-deployment.html">Read details →</a></article><article class="hub-card" data-search="Windows Share Wizard script &amp; panduan cepat buat setup sharing folder windows (user, permission, smb). powershell smb doc" data-category="Infrastructure"><small>Infrastructure</small><h3>Windows Share Wizard</h3><p>script &amp; panduan cepat buat setup sharing folder windows (user, permission, smb).</p><div class="hub-tags"><span>powershell</span><span>smb</span><span>doc</span></div><a class="hub-link" href="lab/windows-share-wizard.html">Read details →</a></article><article class="hub-card" data-search="Infra Lab Mini Pengujian topologi virtual menggunakan VirtualBox: virtual router, file server (Ubuntu), dan client Windows, untuk memahami alur jaringan dan file sharing. virtualbox ubuntu-server windows-client SSH SSL docs" data-category="Infrastructure"><small>Infrastructure</small><h3>Infra Lab Mini</h3><p>Pengujian topologi virtual menggunakan VirtualBox: virtual router, file server (Ubuntu), dan client Windows, untuk memahami alur jaringan dan file sharing.</p><div class="hub-tags"><span>virtualbox</span><span>ubuntu-server</span><span>windows-client</span><span>SSH</span><span>SSL</span><span>docs</span></div><a class="hub-link" href="lab/infra-lab-mini.html">Read details →</a></article></div><a class="hub-link" href="lab/index.html">Explore MyLab →</a></div></section><section id="notes" class="py-12"><div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8"><h2 class="text-2xl font-semibold">Engineering Notes</h2><p class="mt-2 text-slate-400">Design decisions and technical learning.</p><a class="hub-link" href="notes/index.html">Read notes →</a></div></section>
 
     <!-- Certificates -->
     <section id="certificates" class="py-16 sm:py-20">
@@ -297,7 +291,7 @@
           <!-- Certificate Card 15 - CCNA-2 -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/15.CCNA-2.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/15.CCNA-2.jpg" alt="Sertifikat CCNA 2: Switching, Routing, and Wireless Essentials" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -305,10 +299,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">CCNA 2: Switching, Routing, and Wireless Essentials</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -334,9 +328,9 @@
                   selesai: september 2025
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <a href="https://www.credly.com/badges/3ccdcad4-b5bd-4553-af2d-8944a5846b85/linked_in_profile"
-                    target="_blank" class="certificate-btn verify-link">verify</a>
+                    target="_blank" rel="noopener noreferrer" class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
             </div>
@@ -345,7 +339,7 @@
           <!-- Certificate Card 14 - Networking Competition E-TIME 2025 -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/14.E-time.png" alt="Network Fundamentals Certificate"
+              <img src="img/14.E-time.png" alt="Sertifikat Networking Competition E-TIME 2025" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -353,10 +347,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Networking Competition E-TIME 2025</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -382,9 +376,9 @@
                   selesai: juli 2025
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <!-- <a href="https://www.credly.com/badges/3ccdcad4-b5bd-4553-af2d-8944a5846b85/linked_in_profile"
-                    target="_blank" class="certificate-btn verify-link">verify</a> -->
+                    target="_blank" rel="noopener noreferrer" class="certificate-btn verify-link">verify</a> -->
                 </div>
               </div>
             </div>
@@ -393,7 +387,7 @@
           <!-- Certificate Card 13 - IT-Essential -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/13.IT-Esse.png" alt="Network Fundamentals Certificate"
+              <img src="img/13.IT-Esse.png" alt="Sertifikat IT Essentials" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -401,10 +395,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">IT Essentials</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -429,7 +423,7 @@
                   selesai: maret 2024
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <!-- <a href="#" class="certificate-btn">verify</a> -->
                 </div>
               </div>
@@ -439,7 +433,7 @@
           <!-- Certificate Card 12 - Mulai Pemrograman dengan Python -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/12.MulaiPemrogramandenganPython.png" alt="Network Fundamentals Certificate"
+              <img src="img/12.MulaiPemrogramandenganPython.png" alt="Sertifikat Mulai Pemrograman dengan Python" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -447,10 +441,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Mulai Pemrograman dengan Python</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -476,8 +470,8 @@
                   selesai: mei 2024
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/72ZDV8Y4QZYW" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/72ZDV8Y4QZYW" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -487,7 +481,7 @@
           <!-- Certificate Card 11 - Belajar Dasar Visualisasi Data -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/11.BelajarDasarVisualisasiData.png" alt="Network Fundamentals Certificate"
+              <img src="img/11.BelajarDasarVisualisasiData.png" alt="Sertifikat Belajar Dasar Visualisasi Data" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -495,10 +489,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Belajar Dasar Visualisasi Data</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -524,8 +518,8 @@
                   selesai: april 2024
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/1OP8WLMN8XQK" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/1OP8WLMN8XQK" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -535,7 +529,7 @@
           <!-- Certificate Card 10 - Sertifikat Kelulusan Belajar Back-End Developer -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/10.SertifikatKelulusanBelajarBack-EndDeveloper.png" alt="Network Fundamentals Certificate"
+              <img src="img/10.SertifikatKelulusanBelajarBack-EndDeveloper.png" alt="Sertifikat Sertifikat Kelulusan Belajar Back-End Developer Intermediate" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -543,10 +537,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Sertifikat Kelulusan Belajar Back-End Developer Intermediate</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -570,7 +564,7 @@
                   selesai: oktober 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <!-- <a href="#" class="certificate-btn">verify</a> -->
                 </div>
               </div>
@@ -580,7 +574,7 @@
           <!-- Certificate Card 9 - Architecting on AWS -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/9.Architecting-on-AWS.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/9.Architecting-on-AWS.jpg" alt="Sertifikat Architecting on AWS (Membangun Arsitektur Cloud di AWS)" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -588,10 +582,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Architecting on AWS (Membangun Arsitektur Cloud di AWS)</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -616,8 +610,8 @@
                   selesai: oktober 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="#https://www.dicoding.com/certificates/MRZMLO66KXYQ" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/MRZMLO66KXYQ" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -627,7 +621,7 @@
           <!-- Certificate Card 8 - Belajar Fundamental Aplikasi Back-End -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/8.BelajarFundamentalBackEnd.png" alt="Network Fundamentals Certificate"
+              <img src="img/8.BelajarFundamentalBackEnd.png" alt="Sertifikat Belajar Fundamental Aplikasi Back-End" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -635,10 +629,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Belajar Fundamental Aplikasi Back-End</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -663,8 +657,8 @@
                   selesai: september 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/NVP78O0NVXR0" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/NVP78O0NVXR0" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -674,7 +668,7 @@
           <!-- Certificate Card 7 - Belajar Membuat Aplikasi Back-End Untuk Pemula -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/7.BelajarMembuatAplikasiBack-EndUntukPemula.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/7.BelajarMembuatAplikasiBack-EndUntukPemula.jpg" alt="Sertifikat Belajar Membuat Aplikasi Back-End Untuk Pemula" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -682,10 +676,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Belajar Membuat Aplikasi Back-End Untuk Pemula</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -709,8 +703,8 @@
                   selesai: mei 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/ERZRG1K3QPYV" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/ERZRG1K3QPYV" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -720,7 +714,7 @@
           <!-- Certificate Card 6 - Cloud Practitioner Essentials -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/6,CloudPractitionerEssentiais.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/6,CloudPractitionerEssentiais.jpg" alt="Sertifikat Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -728,10 +722,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Cloud Practitioner Essentials (Belajar Dasar AWS Cloud)</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -754,8 +748,8 @@
                   selesai: mei 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/N9ZO6OYJYXG5" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/N9ZO6OYJYXG5" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -765,7 +759,7 @@
           <!-- Certificate Card 5 - Belajar Dasar Pemrograman JavaScript -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/5.dasarPemrogramanJavaScript.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/5.dasarPemrogramanJavaScript.jpg" alt="Sertifikat Belajar Dasar Pemrograman JavaScript" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -773,10 +767,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Belajar Dasar Pemrograman JavaScript</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -801,8 +795,8 @@
                   selesai: mei 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/1OP801Q7LXQK" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/1OP801Q7LXQK" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -813,7 +807,7 @@
           <!-- <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
               <img src="img/4.mengenalLebihDekatTentangDevOps.jpg" 
-                   alt="Network Fundamentals Certificate" 
+                   alt="Sertifikat Mengenal Lebih Dekat Tentang DevOps" loading="lazy" decoding="async" 
                    class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -821,9 +815,9 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Mengenal Lebih Dekat Tentang DevOps</h3>
-                <span class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                <span class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
                     <circle cx="12" cy="12" r="10" stroke="currentColor" stroke-width="2"/>
@@ -844,7 +838,7 @@
                   selesai: januari 2023
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <a href="#" class="certificate-btn">verify</a>
                 </div>
               </div>
@@ -854,7 +848,7 @@
           <!-- Certificate Card 3 - Pengenalan Ke Logika Pemrograman -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/3.pengenalanKeLogikaPemrograman.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/3.pengenalanKeLogikaPemrograman.jpg" alt="Sertifikat Pengenalan Ke Logika Pemrograman" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -862,10 +856,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Pengenalan Ke Logika Pemrograman</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -890,8 +884,8 @@
                   selesai: juli 2022
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
-                  <a href="https://www.dicoding.com/certificates/QLZ9KN81EZ5D" target="_blank"
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
+                  <a href="https://www.dicoding.com/certificates/QLZ9KN81EZ5D" target="_blank" rel="noopener noreferrer"
                     class="certificate-btn verify-link">verify</a>
                 </div>
               </div>
@@ -901,7 +895,7 @@
           <!-- Certificate Card 2 - How To Improve Your Pulic Speaking -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/2.howToImproveYourPulicSpeaking.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/2.howToImproveYourPulicSpeaking.jpg" alt="Sertifikat How to Improve Your Public Speaking" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -909,10 +903,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">How to Improve Your Public Speaking</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -936,7 +930,7 @@
                   selesai: desember 2022
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <!-- <a href="#" class="certificate-btn">verify</a> -->
                 </div>
               </div>
@@ -946,7 +940,7 @@
           <!-- Certificate Card 1 - Seccess Through Going The Extra Mile -->
           <article class="certificate-card group cursor-pointer" data-certificate="network-fundamentals">
             <div class="certificate-image-container">
-              <img src="img/1.SeccessThroughGoingTheExtraMile.jpg" alt="Network Fundamentals Certificate"
+              <img src="img/1.SeccessThroughGoingTheExtraMile.jpg" alt="Sertifikat Success Through Going the Extra Mile" loading="lazy" decoding="async"
                 class="certificate-image w-full h-48 object-cover rounded-t-2xl border-b border-white/10">
               <div class="certificate-overlay">
                 <div class="certificate-overlay-content">
@@ -954,10 +948,10 @@
               </div>
             </div>
             <div class="p-5">
-              <div class="flex items-center justify-between mb-3">
+              <div class="flex items-start justify-between gap-3 mb-3">
                 <h3 class="font-semibold text-lg">Success Through Going the Extra Mile</h3>
                 <span
-                  class="inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
+                  class="shrink-0 inline-flex items-center gap-1 rounded-full bg-green-500/20 border border-green-500/30 px-2 py-1 text-xs text-green-400">
                   <svg width="12" height="12" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M9 12l2 2 4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"
                       stroke-linejoin="round" />
@@ -980,7 +974,7 @@
                   selesai: desember 2022
                 </div>
                 <div class="flex gap-2">
-                  <button class="certificate-btn certificate-view-btn">view</button>
+                  <button type="button" class="certificate-btn certificate-view-btn">view</button>
                   <!-- <a href="#" class="certificate-btn">verify</a> -->
                 </div>
               </div>
@@ -1013,12 +1007,12 @@
         </div>
 
         <!-- Certificate Modal -->
-        <div id="certificateModal"
+        <div id="certificateModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle"
           class="hidden fixed inset-0 z-50 bg-black/80 backdrop-blur-sm flex items-center justify-center p-4">
-          <div class="bg-ink-800 rounded-2xl border border-white/10 max-w-4xl w-full max-h-[90vh] overflow-hidden">
-            <div class="flex items-center justify-between p-6 border-b border-white/10">
-              <h3 id="modalTitle" class="text-xl font-semibold">Certificate Preview</h3>
-              <button id="closeModal" class="rounded-lg p-2 hover:bg-white/5 transition-colors">
+          <div class="bg-ink-800 rounded-2xl border border-white/10 max-w-4xl w-full max-h-[90vh] overflow-y-auto">
+            <div class="flex items-center justify-between gap-3 p-4 sm:p-6 border-b border-white/10">
+              <h3 id="modalTitle" class="text-base sm:text-xl font-semibold">Certificate Preview</h3>
+              <button id="closeModal" type="button" aria-label="Tutup" class="shrink-0 rounded-lg p-2 hover:bg-white/5 transition-colors">
                 <svg width="24" height="24" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
                   <line x1="18" y1="6" x2="6" y2="18" stroke="currentColor" stroke-width="2" />
                   <line x1="6" y1="6" x2="18" y2="18" stroke="currentColor" stroke-width="2" />
@@ -1026,14 +1020,14 @@
               </button>
             </div>
             <div class="p-6">
-              <div class="bg-white rounded-xl p-4 mb-6">
+              <div class="bg-white rounded-xl p-2 sm:p-4 mb-4 sm:mb-6">
                 <img id="modalImage" src="" alt="Certificate" class="w-full h-auto rounded-lg shadow-lg">
               </div>
               <div class="flex gap-3 justify-center">
                 <!-- <button id="downloadBtn" class="bg-accent-500 text-ink-900 rounded-xl px-6 py-2 font-medium hover:bg-accent-400 transition-colors">
                   Download Certificate
                 </button> -->
-                <button id="closeModalBtn"
+                <button id="closeModalBtn" type="button"
                   class="border border-white/10 rounded-xl px-6 py-2 hover:bg-white/5 transition-colors">
                   Close
                 </button>
@@ -1123,7 +1117,6 @@
               </ul>
             </div>
           </li>
-          <br>
           <li class="timeline section-fade">
             <div class="timeline-dot"></div>
             <div>
@@ -1181,7 +1174,6 @@
               </ul>
             </div>
           </li>
-          <br>
           <li class="timeline section-fade">
             <div class="timeline-dot"></div>
             <div>
@@ -1226,7 +1218,6 @@
               </ul>
             </div>
           </li>
-          <br>
           <li class="timeline section-fade">
             <div class="timeline-dot"></div>
             <div>
@@ -1261,9 +1252,9 @@
                   </svg>
                   <span>Otomasi tugas kecil via script, backup data, dan manajemen file.</span>
                 </li>
-                <p class="font-medium"><b>Tools:</b> Cisco Packet Tracer, Ubuntu Server, Nginx, Samba, OpenSSL, MySQL,
-                  phpMyAdmin.</p>
               </ul>
+                <p class="mt-2 text-sm text-slate-300"><b>Tools:</b> Cisco Packet Tracer, Ubuntu Server, Nginx, Samba, OpenSSL, MySQL,
+                  phpMyAdmin.</p>
             </div>
           </li>
         <li class="timeline section-fade"><div class="timeline-dot"></div><div class="font-medium">Guru Mata Pelajaran dan Dukungan Administrasi IT – SD Islam Al Anshar</div><div class="text-xs text-slate-400">2021 — 2025</div><p class="mt-2 text-sm">Administrasi digital, rekap nilai, absensi, dokumen akreditasi, troubleshooting komputer dan aplikasi input data.</p></li></ol>
@@ -1328,11 +1319,6 @@
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
       <div class="flex flex-col items-center justify-between gap-2 sm:flex-row">
         <p class="text-sm text-slate-500">© <span id="year"></span> mutaz. built with care.</p>
-        <div class="flex items-center gap-2">
-          <button id="themeToggle"
-            class="text-xs rounded-xl border border-white/10 px-3 py-1.5 hover:bg-white/5 transition-all duration-300">toggle
-            theme</button>
-        </div>
       </div>
     </div>
   </footer>

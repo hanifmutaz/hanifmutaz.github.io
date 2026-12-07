@@ -1,86 +1,68 @@
-/* Landing page styles — plain CSS (tanpa @apply) supaya jalan di GitHub Pages tanpa build step.
-   Warna ink/accent disesuaikan dengan hub.css; ubah di :root kalau config Tailwind lu beda. */
+/* Landing page styles: plain CSS (tanpa @apply) supaya jalan dengan Tailwind CDN di GitHub Pages.
+   Warna mengikuti tailwind.config di index.html. */
 :root{
-  --ink-900:#0b0f14;--ink-800:#0f141b;--ink-700:#151e29;
-  --accent-400:#67d9ed;--accent-500:#22d3ee;
+  --ink-900:#0b0f14;--ink-800:#0f141b;--ink-700:#121925;
+  --accent-400:#22d3ee;--accent-500:#06b6d4;
   --line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.05);
 }
-::selection{background:var(--accent-500);color:var(--ink-900)}
-html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+::selection{background:var(--accent-400);color:var(--ink-900)}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:96px}
 img{max-width:100%;height:auto}
-.backdrop-blur-support{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
 
-/* Utility components */
-.navlink{padding:.5rem .75rem;border-radius:.75rem;color:#cbd5e1;transition:all .3s}
-.navlink:hover{color:#fff;background:var(--soft)}
-.pill{display:inline-block;border-radius:.75rem;background:var(--soft);border:1px solid var(--line);padding:.25rem .625rem;transition:all .3s}
-.pill:hover{background:rgba(255,255,255,.1);transform:scale(1.05)}
-.card,.certificate-card{overflow:hidden;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(to bottom,var(--ink-800),var(--ink-700));box-shadow:0 8px 24px rgba(0,0,0,.25)}
-.card{transition:box-shadow .5s,transform .5s}
-.card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.5);transform:scale(1.02)}
-.card-media{height:9rem;width:100%;background:linear-gradient(120deg,rgba(34,211,238,.15),rgba(56,189,248,.15));border-bottom:1px solid var(--line)}
-.timeline{position:relative;margin:0 0 1.5rem 1rem;padding-left:1.5rem}
+/* Components */
+.navlink{padding:.5rem .75rem;border-radius:.75rem;color:#cbd5e1;transition:background-color .3s,color .3s}
+.navlink:hover,.navlink.active{color:#fff;background:var(--soft)}
+.pill{display:inline-block;border-radius:.75rem;background:var(--soft);border:1px solid var(--line);padding:.25rem .625rem;transition:background-color .3s}
+.pill:hover{background:rgba(255,255,255,.1)}
+.card{border-radius:1rem;border:1px solid var(--line);background:linear-gradient(to bottom,var(--ink-800),var(--ink-700));box-shadow:0 10px 30px -12px rgba(2,6,23,.35)}
+.timeline{margin:0 0 1.75rem 1rem;padding-left:1.5rem;list-style:none}
+/* dot diposisikan relatif ke <ol> (relative) supaya pas di garis border-l */
 .timeline-dot{position:absolute;left:-.375rem;margin-top:.5rem;height:.75rem;width:.75rem;border-radius:9999px;background:var(--accent-500);box-shadow:0 4px 12px rgba(34,211,238,.3)}
-.contact-card{display:block;border-radius:.75rem;border:1px solid var(--line);background:var(--soft);padding:1rem;text-align:left;transition:all .3s}
-.contact-card:hover{background:rgba(255,255,255,.1);transform:scale(1.02)}
-.input{width:100%;border-radius:.75rem;border:1px solid var(--line);background:rgba(15,20,27,.7);padding:.5rem .75rem;color:inherit;font:inherit;outline:none;resize:none;transition:all .3s}
-.input::placeholder{color:#64748b}
+.input{width:100%;border-radius:.75rem;border:1px solid var(--line);background:rgba(15,20,27,.7);padding:.5rem .75rem;color:inherit;font:inherit;font-size:16px;outline:none}
 .input:focus{border-color:var(--accent-500);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
-.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;border-radius:.75rem;border:1px solid var(--line);padding:.375rem .75rem;color:#cbd5e1;background:transparent;cursor:pointer;transition:all .3s}
-.btn-ghost:hover{background:var(--soft);transform:scale(1.05)}
 
-/* Certificates — animasi masuk di wrapper (.visible), hover pakai box-shadow saja supaya transform tidak bentrok */
-.certificate-header{padding:1.5rem 1.5rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
-.certificate-badge{flex-shrink:0}
-.certificate-btn{display:inline-flex;align-items:center;gap:.25rem;border-radius:.5rem;border:1px solid var(--line);padding:.25rem .5rem;font-size:.75rem;color:#cbd5e1;background:transparent;cursor:pointer;transition:all .3s}
-.certificate-btn:hover{background:var(--soft)}
-.certificate-card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.5)}
-.certificate-card:hover .certificate-btn{border-color:rgba(34,211,238,.3);color:var(--accent-400)}
-.certificate-image-container{position:relative;overflow:hidden}
-.certificate-image{display:block;width:100%;object-fit:cover;transition:transform .5s}
-.certificate-card:hover .certificate-image{transform:scale(1.1)}
-.certificate-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center}
-.certificate-card:hover .certificate-overlay,.certificate-card:focus-within .certificate-overlay{opacity:1}
-.certificate-overlay-content{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+/* Certificates */
+.certificate-card{display:flex;flex-direction:column;overflow:hidden;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(to bottom,var(--ink-800),var(--ink-700));box-shadow:0 10px 30px -12px rgba(2,6,23,.35);transition:box-shadow .4s,border-color .4s}
+.certificate-card > .p-5{display:flex;flex-direction:column;flex:1}
+.certificate-card > .p-5 > .flex:last-child{margin-top:auto;gap:.75rem;flex-wrap:wrap}
+.certificate-card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.5);border-color:rgba(34,211,238,.25)}
+.certificate-card h3{min-width:0}
+.certificate-image-container{position:relative;overflow:hidden;background:var(--ink-700)}
+.certificate-image{display:block;width:100%;object-fit:cover;object-position:top;transition:transform .5s}
+.certificate-card:hover .certificate-image{transform:scale(1.05)}
+.certificate-overlay{position:absolute;inset:0;background:rgba(0,0,0,.35);opacity:0;transition:opacity .3s;pointer-events:none}
+.certificate-card:hover .certificate-overlay{opacity:1}
+.certificate-btn{display:inline-flex;align-items:center;justify-content:center;min-height:36px;min-width:64px;gap:.25rem;border-radius:.5rem;border:1px solid var(--line);padding:.375rem .75rem;font-size:.8rem;color:#cbd5e1;background:transparent;cursor:pointer;transition:background-color .3s,color .3s,border-color .3s}
+.certificate-btn:hover{background:var(--soft);border-color:rgba(34,211,238,.4);color:var(--accent-400)}
 #certificateModal{opacity:0;transition:opacity .3s ease-in-out}
-#certificateModal img{max-height:80vh;width:auto;margin:auto}
+#certificateModal img{max-height:65vh;width:auto;max-width:100%;margin:auto;object-fit:contain}
 
-/* Scroll reveal — hanya aktif kalau JS jalan (.js), jadi konten tidak hilang kalau script gagal */
-.js .section-fade,.js .project-card,.js .certificate-card{opacity:0;transform:translateY(30px);transition:opacity .6s ease-out,transform .6s ease-out,box-shadow .5s}
-.js .section-fade.visible,.js .project-card.visible,.js .certificate-card.visible{opacity:1;transform:none}
+/* Preview Projects & MyLab di landing: 4 kolom di desktop, 2x2 di tablet (tidak ada kartu yatim) */
+#projects .hub-grid,#lab .hub-grid{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+#lab .hub-grid{margin-top:1.5rem}
 
-.loaded{opacity:1;transition:opacity .3s ease-in}
+/* Scroll reveal: hanya aktif kalau JS jalan */
+.js .section-fade,.js .certificate-card{opacity:0;transform:translateY(24px);transition:opacity .6s ease-out,transform .6s ease-out,box-shadow .4s,border-color .4s}
+.js .section-fade.visible,.js .certificate-card.visible{opacity:1;transform:none}
 
 /* Focus */
-.navlink:focus-visible,.btn-ghost:focus-visible,.contact-card:focus-visible,.input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent-500);outline-offset:2px}
+a:focus-visible,button:focus-visible,.input:focus-visible{outline:2px solid var(--accent-400);outline-offset:2px}
 
 /* Responsive */
 @media (max-width:640px){
-  .card-media{height:120px}
-  .contact-card{padding:1.25rem 1rem;text-align:center}
-  .timeline{margin-left:.5rem;padding-left:1.25rem}
-  .certificate-image{height:180px}
-  /* layar sentuh: overlay sertifikat selalu tampil tipis, tidak bergantung hover */
-  .certificate-overlay{opacity:1;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%);backdrop-filter:none;align-items:flex-end;padding-bottom:.75rem}
+  .timeline{margin-left:.75rem;padding-left:1.25rem}
+  .certificate-image{height:170px}
+  #certificateModal img{max-height:55vh}
 }
-@media (max-width:480px){
-  .input{font-size:16px} /* cegah auto-zoom iOS */
-  .text-3xl{font-size:1.875rem}
-  .text-4xl{font-size:2.25rem}
-}
-@media (hover:none){.card:hover,.contact-card:hover,.pill:hover,.btn-ghost:hover{transform:none}.certificate-card:hover .certificate-image{transform:none}}
-
-@media (prefers-contrast:high){.card,.pill,.input{border-color:rgba(255,255,255,.3)}}
+@media (hover:none){.certificate-card:hover .certificate-image{transform:none}.certificate-overlay{display:none}}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
-  .animate-float,.animate-glow,.animate-fadeInUp,.animate-fadeInLeft,.animate-fadeInRight{animation:none}
+  .js .section-fade,.js .certificate-card{opacity:1;transform:none}
 }
 @media print{
-  .sticky,#menuBtn,#mobileMenu,#themeToggle{display:none!important}
+  header.sticky,#menuBtn,#mobileMenu,#certificateModal{display:none!important}
   body{background:#fff!important;color:#000!important}
-  .card,.contact-card{border:1px solid #ccc!important;background:#fff!important}
 }
-
 ::-webkit-scrollbar{width:8px}
 ::-webkit-scrollbar-track{background:rgba(15,20,27,.5)}
 ::-webkit-scrollbar-thumb{background:rgba(34,211,238,.3);border-radius:4px}

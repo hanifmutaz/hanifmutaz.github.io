@@ -1,493 +1,222 @@
+'use strict';
+// Tandai bahwa JS aktif: animasi reveal hanya berlaku kalau script benar-benar jalan.
 document.documentElement.classList.add('js');
 
-// DOM Content Loaded
-document.addEventListener('DOMContentLoaded', function() {
-  // Initialize all functions
-  [initMobileMenu, initScrollAnimations, initSmoothScrolling, initThemeToggle, initCounters,
-   initFormHandling, initCertificateHandlers, initCertificateModal, setCurrentYear].forEach(function (fn) {
+document.addEventListener('DOMContentLoaded', function () {
+  [initMobileMenu, initScrollAnimations, initSmoothScrolling, initCounters,
+   initCertificateModal, initFormHandling, setCurrentYear].forEach(function (fn) {
     try { fn(); } catch (err) { console.error(fn.name + ' failed:', err); }
   });
-  
-  // Add loading state
-  document.body.classList.add('loaded');
 });
 
-// Mobile Menu Toggle
+/* ---------- Mobile menu ---------- */
 function initMobileMenu() {
   const menuBtn = document.getElementById('menuBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const menuIcon = document.getElementById('menuIcon');
-  
-  if (menuBtn && mobileMenu && menuIcon) {
-    menuBtn.addEventListener('click', function() {
-      const isOpen = !mobileMenu.classList.contains('hidden');
-      
-      // Toggle menu visibility
-      mobileMenu.classList.toggle('hidden');
-      
-      // Animate hamburger icon
-      if (isOpen) {
-        // Close animation
-        menuIcon.style.transform = 'rotate(0deg)';
-        menuIcon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
-      } else {
-        // Open animation
-        menuIcon.style.transform = 'rotate(90deg)';
-        menuIcon.innerHTML = '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
-      }
-      
-      // Add accessibility
-      menuBtn.setAttribute('aria-expanded', !isOpen);
-    });
-    
-    // Close mobile menu when clicking on navigation links
-    const mobileNavLinks = mobileMenu.querySelectorAll('a');
-    mobileNavLinks.forEach(link => {
-      link.addEventListener('click', function() {
-        mobileMenu.classList.add('hidden');
-        menuIcon.style.transform = 'rotate(0deg)';
-        menuIcon.innerHTML = '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
-        menuBtn.setAttribute('aria-expanded', 'false');
-      });
-    });
+  if (!menuBtn || !mobileMenu || !menuIcon) return;
 
-    // Reset menu saat layar kembali ke desktop
-    window.matchMedia('(min-width: 768px)').addEventListener('change', function (m) {
-      if (m.matches) {
-        mobileMenu.classList.add('hidden');
-        menuIcon.style.transform = 'rotate(0deg)';
-        menuBtn.setAttribute('aria-expanded', 'false');
-      }
-    });
+  const ICON_OPEN = '<path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>';
+  const ICON_CLOSE = '<path d="M18 6L6 18M6 6l12 12" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>';
+
+  function setOpen(open) {
+    mobileMenu.classList.toggle('hidden', !open);
+    menuIcon.innerHTML = open ? ICON_CLOSE : ICON_OPEN;
+    menuBtn.setAttribute('aria-expanded', String(open));
+    menuBtn.setAttribute('aria-label', open ? 'Tutup menu' : 'Buka menu');
   }
+
+  menuBtn.addEventListener('click', function () {
+    setOpen(mobileMenu.classList.contains('hidden'));
+  });
+  mobileMenu.querySelectorAll('a').forEach(function (a) {
+    a.addEventListener('click', function () { setOpen(false); });
+  });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') setOpen(false); });
+  document.addEventListener('click', function (e) {
+    // isConnected: ikon menu diganti saat diklik, jadi target bisa sudah terlepas dari DOM
+    if (e.target.isConnected && !e.target.closest('header')) setOpen(false);
+  });
+  // Tutup menu saat layar kembali ke ukuran desktop (breakpoint lg Tailwind = 1024px)
+  const mq = window.matchMedia('(min-width: 1024px)');
+  const onMq = function (m) { if (m.matches) setOpen(false); };
+  mq.addEventListener ? mq.addEventListener('change', onMq) : mq.addListener(onMq);
 }
 
-// Scroll Animations
+/* ---------- Scroll reveal ---------- */
 function initScrollAnimations() {
-  // Intersection Observer for fade-in animations
-  const observerOptions = {
-    threshold: 0.1,
-    rootMargin: '0px 0px -50px 0px'
-  };
-  
-  const animatedSelector = '.section-fade, .project-card, .certificate-card';
+  const els = document.querySelectorAll('.section-fade, .certificate-card');
   if (!('IntersectionObserver' in window)) {
-    document.querySelectorAll(animatedSelector).forEach(el => el.classList.add('visible'));
+    els.forEach(function (el) { el.classList.add('visible'); });
     return;
   }
-
-  const observer = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
+  const observer = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
       if (entry.isIntersecting) {
         entry.target.classList.add('visible');
+        observer.unobserve(entry.target);
       }
     });
-  }, observerOptions);
-  
-  // Observe elements with animation classes
-  const animatedElements = document.querySelectorAll(animatedSelector);
-  animatedElements.forEach(el => observer.observe(el));
-  
-  // Add staggered animation delay to project cards
-  const projectCards = document.querySelectorAll('.project-card');
-  projectCards.forEach((card, index) => {
-    card.style.transitionDelay = `${index * 0.1}s`;
-  });
+  }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+  els.forEach(function (el) { observer.observe(el); });
 
-  // Add staggered animation delay to certificate cards
-  const certificateCards = document.querySelectorAll('.certificate-card');
-  certificateCards.forEach((card, index) => {
-    card.style.transitionDelay = `${index * 0.15}s`;
+  // Delay bertingkat per kolom (maks 3), bukan per urutan kartu,
+  // supaya kartu di bawah tidak menunggu lama untuk muncul.
+  document.querySelectorAll('.certificate-card').forEach(function (card, i) {
+    card.style.transitionDelay = ((i % 3) * 0.1) + 's';
   });
 }
 
-// Smooth Scrolling for Navigation Links
+/* ---------- Smooth scroll + active nav ---------- */
 function initSmoothScrolling() {
-  const navLinks = document.querySelectorAll('a[href^="#"]');
-  
-  navLinks.forEach(link => {
-    link.addEventListener('click', function(e) {
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') { e.preventDefault(); return; }
-      let targetElement = null;
-      try { targetElement = document.querySelector(targetId); } catch (_) { return; }
-      if (!targetElement) return;
+  document.querySelectorAll('a[href^="#"]').forEach(function (link) {
+    link.addEventListener('click', function (e) {
+      const id = this.getAttribute('href');
+      if (id === '#') { e.preventDefault(); return; }
+      let target = null;
+      try { target = document.querySelector(id); } catch (_) { return; }
+      if (!target) return;
       e.preventDefault();
-      
-      if (targetElement) {
-        const header = document.querySelector('header');
-        const headerHeight = header ? header.offsetHeight : 0;
-        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
-        
-        window.scrollTo({
-          top: targetPosition,
-          behavior: 'smooth'
-        });
-        
-        // Update active nav link
-        updateActiveNavLink(targetId);
-      }
+      const header = document.querySelector('header');
+      const offset = (header ? header.offsetHeight : 0) + 16;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top: Math.max(top, 0), behavior: 'smooth' });
+      history.replaceState(null, '', id);
+      updateActiveNavLink(id);
     });
   });
-  
-  // Update active nav on scroll
-  window.addEventListener('scroll', throttle(updateActiveNavOnScroll, 100));
+  window.addEventListener('scroll', throttle(updateActiveNavOnScroll, 100), { passive: true });
 }
 
-// Theme Toggle
-function initThemeToggle() {
-  const root = document.documentElement;
-  const themeBtn = document.getElementById('themeToggle');
-  const THEME_KEY = 'hm-theme';
-  
-  if (!themeBtn) return;
-  
-  // Get initial theme
-  const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  let saved = null;
-  try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
-  const isDark = saved ? saved === 'dark' : prefersDark;
-  
-  // Apply initial theme
-  applyTheme(isDark);
-  
-  // Theme toggle event
-  themeBtn.addEventListener('click', function() {
-    const currentlyDark = document.body.classList.contains('bg-ink-900');
-    const newTheme = !currentlyDark;
-    
-    applyTheme(newTheme);
-    try { localStorage.setItem(THEME_KEY, newTheme ? 'dark' : 'light'); } catch (_) {}
-    
-    // Add click animation
-    this.style.transform = 'scale(0.95)';
-    setTimeout(() => {
-      this.style.transform = 'scale(1)';
-    }, 150);
-  });
-  
-  function applyTheme(dark) {
-    document.body.classList.toggle('text-slate-100', dark);
-    document.body.classList.toggle('text-slate-900', !dark);
-    document.body.classList.toggle('bg-white', !dark);
-    document.body.classList.toggle('bg-ink-900', dark);
-    
-    // Update theme button text
-    themeBtn.textContent = dark ? 'light mode' : 'dark mode';
-  }
-}
-
-// Animated Counters
-function initCounters() {
-  const counters = document.querySelectorAll('#projCount');
-  
-  const observerOptions = {
-    threshold: 0.5
-  };
-  
-  const counterObserver = new IntersectionObserver(function(entries) {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        animateCounter(entry.target);
-        counterObserver.unobserve(entry.target);
-      }
-    });
-  }, observerOptions);
-  
-  counters.forEach(counter => counterObserver.observe(counter));
-}
-
-function animateCounter(element) {
-  const target = parseInt(element.textContent, 10);
-  if (!Number.isFinite(target) || target <= 0) return;
-  let current = 0;
-  const increment = target / 30; // 30 frames
-  
-  const timer = setInterval(() => {
-    current += increment;
-    if (current >= target) {
-      element.textContent = target;
-      clearInterval(timer);
-    } else {
-      element.textContent = Math.floor(current);
-    }
-  }, 50);
-}
-
-// Certificate Modal Functions
-function initCertificateModal() {
-  const modal = document.getElementById('certificateModal');
-  const modalImage = document.getElementById('modalImage');
-  const modalTitle = document.getElementById('modalTitle');
-  const closeModal = document.getElementById('closeModal');
-  const closeModalBtn = document.getElementById('closeModalBtn');
-  const downloadBtn = document.getElementById('downloadBtn');
-  if (!modal || !modalImage || !modalTitle) return;
-
-  // Certificate view buttons
-  const viewBtns = document.querySelectorAll('.certificate-view-btn');
-  viewBtns.forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      e.preventDefault();
-      const card = this.closest('.certificate-card');
-      const img = card.querySelector('.certificate-image');
-      const title = card.querySelector('h3').textContent;
-      
-      modalImage.src = img.src;
-      modalImage.alt = img.alt;
-      modalTitle.textContent = title;
-      
-      // Show modal with animation
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        modal.style.opacity = '1';
-      }, 10);
-    });
-  });
-
-  // Certificate card click to open modal
-  const certificateCards = document.querySelectorAll('.certificate-card');
-  certificateCards.forEach(card => {
-    card.addEventListener('click', function(e) {
-      // Don't open modal if clicking on buttons
-      if (e.target.closest('.certificate-btn')) return;
-      
-      const img = this.querySelector('.certificate-image');
-      const title = this.querySelector('h3').textContent;
-      
-      modalImage.src = img.src;
-      modalImage.alt = img.alt;
-      modalTitle.textContent = title;
-      
-      // Show modal with animation
-      modal.classList.remove('hidden');
-      setTimeout(() => {
-        modal.style.opacity = '1';
-      }, 10);
-    });
-  });
-
-  // Close modal functions
-  function closeModalFunc() {
-    modal.style.opacity = '0';
-    setTimeout(() => {
-      modal.classList.add('hidden');
-    }, 300);
-  }
-
-  closeModal?.addEventListener('click', closeModalFunc);
-  closeModalBtn?.addEventListener('click', closeModalFunc);
-  
-  // Close on backdrop click
-  modal.addEventListener('click', function(e) {
-    if (e.target === modal) {
-      closeModalFunc();
-    }
-  });
-
-  // ESC key to close
-  document.addEventListener('keydown', function(e) {
-    if (e.key === 'Escape' && !modal.classList.contains('hidden')) {
-      closeModalFunc();
-    }
-  });
-
-  // Download functionality
-  downloadBtn?.addEventListener('click', function() {
-    const link = document.createElement('a');
-    link.href = modalImage.src;
-    const ext = (modalImage.src.split('?')[0].match(/\.(jpe?g|png|webp|pdf)$/i) || ['', 'jpg'])[1];
-    link.download = modalTitle.textContent.trim().replace(/[\\/:*?"<>|]+/g, '-') + '.' + ext;
-    link.click();
-    
-    showNotification('Certificate download started!', 'success');
-  });
-}
-
-// Certificate Handlers
-function initCertificateHandlers() {
-  const certificateBtns = document.querySelectorAll('.certificate-btn:not(.certificate-view-btn)');
-  
-  certificateBtns.forEach(btn => {
-    btn.addEventListener('click', function(e) {
-      if (this.classList.contains('verify-link')) return;
-      e.preventDefault();
-      e.stopPropagation();
-      
-      const action = this.textContent.trim();
-      const certificateCard = this.closest('.certificate-card');
-      const certificateTitle = certificateCard.querySelector('h3').textContent;
-      
-      if (action === 'verify') {
-        // Tidak ada simulasi "verifying": tampilkan status apa adanya
-        showNotification(`Link verifikasi untuk ${certificateTitle} belum tersedia.`, 'info');
-      }
-      
-      // Add click animation
-      this.style.transform = 'scale(0.95)';
-      setTimeout(() => {
-        this.style.transform = 'scale(1)';
-      }, 150);
-    });
-  });
-}
-
-// Form Handling
-function initFormHandling() {
-  const form = document.querySelector('form');
-  const inputs = form?.querySelectorAll('input, textarea');
-  
-  if (!form || !inputs) return;
-  
-  // Add focus/blur effects to form inputs
-  inputs.forEach(input => {
-    input.addEventListener('focus', function() {
-      this.parentElement.style.transform = 'scale(1.01)';
-    });
-    
-    input.addEventListener('blur', function() {
-      this.parentElement.style.transform = 'scale(1)';
-    });
-    
-    // Real-time validation
-    input.addEventListener('input', function() {
-      validateInput(this);
-    });
-  });
-  
-  // Form submission
-  form.addEventListener('submit', function(e) {
-    let isValid = true;
-    
-    inputs.forEach(input => {
-      if (!validateInput(input)) {
-        isValid = false;
-      }
-    });
-    
-    if (!isValid) {
-      e.preventDefault();
-      showNotification('Mohon isi semua field yang diperlukan', 'error');
-    } else {
-      // Jangan klaim "berhasil" sebelum ada respons dari layanan form.
-      // GitHub Pages statis: pakai action mailto: atau layanan form (Formspree, dsb.).
-      showNotification('Mengirim pesan…', 'info');
-    }
-  });
-}
-
-function validateInput(input) {
-  const value = input.value.trim();
-  const isRequired = input.hasAttribute('required');
-  const isEmail = input.type === 'email';
-  
-  let isValid = true;
-  
-  // Reset styles
-  input.style.borderColor = '';
-  
-  // Required validation
-  if (isRequired && !value) {
-    isValid = false;
-  }
-  
-  // Email validation
-  if (isEmail && value && !isValidEmail(value)) {
-    isValid = false;
-  }
-  
-  // Apply styles
-  if (!isValid) {
-    input.style.borderColor = '#ef4444';
-  } else if (value) {
-    input.style.borderColor = '#22d3ee';
-  }
-  
-  return isValid;
-}
-
-function isValidEmail(email) {
-  return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
-}
-
-function showNotification(message, type) {
-  // Create notification element
-  const notification = document.createElement('div');
-  const bgColor = type === 'success' ? 'bg-green-500' : 
-                  type === 'info' ? 'bg-blue-500' : 'bg-red-500';
-  
-  notification.className = `fixed top-4 right-4 z-50 px-4 py-2 rounded-xl text-white text-sm font-medium transition-all duration-300 transform translate-x-full ${bgColor}`;
-  notification.textContent = message;
-  
-  document.body.appendChild(notification);
-  
-  // Animate in
-  setTimeout(() => {
-    notification.style.transform = 'translateX(0)';
-  }, 10);
-  
-  // Animate out and remove
-  setTimeout(() => {
-    notification.style.transform = 'translateX(100%)';
-    setTimeout(() => {
-      if (document.body.contains(notification)) {
-        document.body.removeChild(notification);
-      }
-    }, 300);
-  }, 3000);
-}
-
-// Utility Functions
-function updateActiveNavLink(targetId) {
-  const navLinks = document.querySelectorAll('.navlink');
-  navLinks.forEach(link => {
-    link.classList.remove('text-accent-400');
-    if (link.getAttribute('href') === targetId) {
-      link.classList.add('text-accent-400');
-    }
+function updateActiveNavLink(id) {
+  document.querySelectorAll('.navlink').forEach(function (a) {
+    const on = a.getAttribute('href') === id;
+    a.classList.toggle('active', on);
+    if (on) a.setAttribute('aria-current', 'true'); else a.removeAttribute('aria-current');
   });
 }
 
 function updateActiveNavOnScroll() {
-  const sections = document.querySelectorAll('section[id]');
-  const scrollPosition = window.scrollY + window.innerHeight / 3;
-  
+  const header = document.querySelector('header');
+  const y = window.scrollY + (header ? header.offsetHeight : 0) + 40;
   let current = '';
-  sections.forEach(section => {
-    const sectionTop = section.offsetTop;
-    const sectionHeight = section.offsetHeight;
-    
-    if (scrollPosition >= sectionTop && scrollPosition < sectionTop + sectionHeight) {
-      current = section.getAttribute('id');
-    }
+  document.querySelectorAll('main section[id]').forEach(function (s) {
+    if (s.offsetTop <= y) current = '#' + s.id;
   });
-  
-  if (current) {
-    updateActiveNavLink('#' + current);
-  }
+  if (current) updateActiveNavLink(current);
 }
 
-function throttle(func, limit) {
-  let inThrottle;
-  return function() {
-    const args = arguments;
-    const context = this;
-    if (!inThrottle) {
-      func.apply(context, args);
-      inThrottle = true;
-      setTimeout(() => inThrottle = false, limit);
-    }
+/* ---------- Counter ---------- */
+function initCounters() {
+  const counters = document.querySelectorAll('#projCount');
+  if (!counters.length || !('IntersectionObserver' in window)) return;
+  const obs = new IntersectionObserver(function (entries) {
+    entries.forEach(function (entry) {
+      if (entry.isIntersecting) { animateCounter(entry.target); obs.unobserve(entry.target); }
+    });
+  }, { threshold: 0.5 });
+  counters.forEach(function (c) { obs.observe(c); });
+}
+
+function animateCounter(el) {
+  const target = parseInt(el.textContent, 10);
+  if (!Number.isFinite(target) || target <= 0) return;
+  let current = 0;
+  const step = target / 30;
+  const timer = setInterval(function () {
+    current += step;
+    if (current >= target) { el.textContent = target; clearInterval(timer); }
+    else el.textContent = Math.floor(current);
+  }, 40);
+}
+
+/* ---------- Certificate modal ---------- */
+function initCertificateModal() {
+  const modal = document.getElementById('certificateModal');
+  const modalImage = document.getElementById('modalImage');
+  const modalTitle = document.getElementById('modalTitle');
+  if (!modal || !modalImage || !modalTitle) return;
+  const closeBtns = [document.getElementById('closeModal'), document.getElementById('closeModalBtn')].filter(Boolean);
+  let lastFocus = null;
+
+  function open(card) {
+    const img = card.querySelector('.certificate-image');
+    const title = card.querySelector('h3');
+    if (!img) return;
+    lastFocus = document.activeElement;
+    modalImage.src = img.currentSrc || img.src;
+    modalImage.alt = img.alt;
+    modalTitle.textContent = title ? title.textContent.trim() : 'Certificate Preview';
+    modal.classList.remove('hidden');
+    document.body.style.overflow = 'hidden';            // kunci scroll halaman di belakang modal
+    requestAnimationFrame(function () { modal.style.opacity = '1'; });
+    (closeBtns[0] || modal).focus();
   }
+
+  function close() {
+    if (modal.classList.contains('hidden')) return;
+    modal.style.opacity = '0';
+    document.body.style.overflow = '';
+    setTimeout(function () { modal.classList.add('hidden'); modalImage.src = ''; }, 300);
+    if (lastFocus) lastFocus.focus();
+  }
+
+  document.querySelectorAll('.certificate-card').forEach(function (card) {
+    card.addEventListener('click', function (e) {
+      // Link verify dibiarkan jalan normal (buka tab baru)
+      if (e.target.closest('a')) return;
+      e.preventDefault();
+      open(card);
+    });
+  });
+  closeBtns.forEach(function (b) { b.addEventListener('click', close); });
+  modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+}
+
+/* ---------- Form (hanya aktif kalau form ada di halaman) ---------- */
+function initFormHandling() {
+  const form = document.querySelector('#contact form');
+  if (!form) return;
+  form.addEventListener('submit', function (e) {
+    const fields = form.querySelectorAll('input[required], textarea[required]');
+    let ok = true;
+    fields.forEach(function (f) { if (!validateInput(f)) ok = false; });
+    if (!ok) { e.preventDefault(); showNotification('Lengkapi data yang wajib diisi.', 'error'); }
+    // Jika valid, biarkan browser menjalankan action form (mailto: / layanan form).
+    // GitHub Pages tidak punya backend, jadi tidak ada notifikasi "berhasil terkirim" palsu.
+  });
+}
+
+function validateInput(input) {
+  const v = input.value.trim();
+  const valid = v !== '' && (input.type !== 'email' || /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v));
+  input.style.borderColor = valid ? '' : '#ef4444';
+  return valid;
+}
+
+function showNotification(message, type) {
+  const n = document.createElement('div');
+  const color = type === 'error' ? 'bg-red-500' : type === 'success' ? 'bg-green-500' : 'bg-sky-600';
+  n.className = 'fixed bottom-4 right-4 left-4 sm:left-auto z-[60] rounded-xl px-4 py-3 text-white shadow-lg transition-opacity duration-300 ' + color;
+  n.setAttribute('role', 'status');
+  n.textContent = message;
+  document.body.appendChild(n);
+  setTimeout(function () { n.style.opacity = '0'; setTimeout(function () { n.remove(); }, 300); }, 3000);
+}
+
+/* ---------- Utils ---------- */
+function throttle(fn, limit) {
+  let wait = false;
+  return function () {
+    if (wait) return;
+    fn.apply(this, arguments);
+    wait = true;
+    setTimeout(function () { wait = false; }, limit);
+  };
 }
 
 function setCurrentYear() {
-  const yearElement = document.getElementById('year');
-  if (yearElement) {
-    yearElement.textContent = new Date().getFullYear();
-  }
+  const el = document.getElementById('year');
+  if (el) el.textContent = new Date().getFullYear();
 }
-
-// Error handling
-window.addEventListener('error', function(e) {
-  console.error('Portfolio error:', e.error);
-});
