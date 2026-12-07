@@ -1,444 +1,87 @@
-/* Global Styles & Fallbacks */
-::selection {
-  background: #22d3ee;
-  color: #0b0f14;
+/* Landing page styles — plain CSS (tanpa @apply) supaya jalan di GitHub Pages tanpa build step.
+   Warna ink/accent disesuaikan dengan hub.css; ubah di :root kalau config Tailwind lu beda. */
+:root{
+  --ink-900:#0b0f14;--ink-800:#0f141b;--ink-700:#151e29;
+  --accent-400:#67d9ed;--accent-500:#22d3ee;
+  --line:rgba(255,255,255,.1);--soft:rgba(255,255,255,.05);
+}
+::selection{background:var(--accent-500);color:var(--ink-900)}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+img{max-width:100%;height:auto}
+.backdrop-blur-support{backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+
+/* Utility components */
+.navlink{padding:.5rem .75rem;border-radius:.75rem;color:#cbd5e1;transition:all .3s}
+.navlink:hover{color:#fff;background:var(--soft)}
+.pill{display:inline-block;border-radius:.75rem;background:var(--soft);border:1px solid var(--line);padding:.25rem .625rem;transition:all .3s}
+.pill:hover{background:rgba(255,255,255,.1);transform:scale(1.05)}
+.card,.certificate-card{overflow:hidden;border-radius:1rem;border:1px solid var(--line);background:linear-gradient(to bottom,var(--ink-800),var(--ink-700));box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.card{transition:box-shadow .5s,transform .5s}
+.card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.5);transform:scale(1.02)}
+.card-media{height:9rem;width:100%;background:linear-gradient(120deg,rgba(34,211,238,.15),rgba(56,189,248,.15));border-bottom:1px solid var(--line)}
+.timeline{position:relative;margin:0 0 1.5rem 1rem;padding-left:1.5rem}
+.timeline-dot{position:absolute;left:-.375rem;margin-top:.5rem;height:.75rem;width:.75rem;border-radius:9999px;background:var(--accent-500);box-shadow:0 4px 12px rgba(34,211,238,.3)}
+.contact-card{display:block;border-radius:.75rem;border:1px solid var(--line);background:var(--soft);padding:1rem;text-align:left;transition:all .3s}
+.contact-card:hover{background:rgba(255,255,255,.1);transform:scale(1.02)}
+.input{width:100%;border-radius:.75rem;border:1px solid var(--line);background:rgba(15,20,27,.7);padding:.5rem .75rem;color:inherit;font:inherit;outline:none;resize:none;transition:all .3s}
+.input::placeholder{color:#64748b}
+.input:focus{border-color:var(--accent-500);box-shadow:0 0 0 3px rgba(34,211,238,.2)}
+.btn-ghost{display:inline-flex;align-items:center;gap:.5rem;border-radius:.75rem;border:1px solid var(--line);padding:.375rem .75rem;color:#cbd5e1;background:transparent;cursor:pointer;transition:all .3s}
+.btn-ghost:hover{background:var(--soft);transform:scale(1.05)}
+
+/* Certificates — animasi masuk di wrapper (.visible), hover pakai box-shadow saja supaya transform tidak bentrok */
+.certificate-header{padding:1.5rem 1.5rem 0;display:flex;align-items:flex-start;justify-content:space-between;gap:1rem}
+.certificate-badge{flex-shrink:0}
+.certificate-btn{display:inline-flex;align-items:center;gap:.25rem;border-radius:.5rem;border:1px solid var(--line);padding:.25rem .5rem;font-size:.75rem;color:#cbd5e1;background:transparent;cursor:pointer;transition:all .3s}
+.certificate-btn:hover{background:var(--soft)}
+.certificate-card:hover{box-shadow:0 25px 50px -12px rgba(0,0,0,.5)}
+.certificate-card:hover .certificate-btn{border-color:rgba(34,211,238,.3);color:var(--accent-400)}
+.certificate-image-container{position:relative;overflow:hidden}
+.certificate-image{display:block;width:100%;object-fit:cover;transition:transform .5s}
+.certificate-card:hover .certificate-image{transform:scale(1.1)}
+.certificate-overlay{position:absolute;inset:0;background:rgba(0,0,0,.6);backdrop-filter:blur(4px);opacity:0;transition:opacity .3s;display:flex;align-items:center;justify-content:center}
+.certificate-card:hover .certificate-overlay,.certificate-card:focus-within .certificate-overlay{opacity:1}
+.certificate-overlay-content{display:flex;flex-direction:column;align-items:center;gap:.5rem;text-align:center}
+#certificateModal{opacity:0;transition:opacity .3s ease-in-out}
+#certificateModal img{max-height:80vh;width:auto;margin:auto}
+
+/* Scroll reveal — hanya aktif kalau JS jalan (.js), jadi konten tidak hilang kalau script gagal */
+.js .section-fade,.js .project-card,.js .certificate-card{opacity:0;transform:translateY(30px);transition:opacity .6s ease-out,transform .6s ease-out,box-shadow .5s}
+.js .section-fade.visible,.js .project-card.visible,.js .certificate-card.visible{opacity:1;transform:none}
+
+.loaded{opacity:1;transition:opacity .3s ease-in}
+
+/* Focus */
+.navlink:focus-visible,.btn-ghost:focus-visible,.contact-card:focus-visible,.input:focus-visible,button:focus-visible,a:focus-visible{outline:2px solid var(--accent-500);outline-offset:2px}
+
+/* Responsive */
+@media (max-width:640px){
+  .card-media{height:120px}
+  .contact-card{padding:1.25rem 1rem;text-align:center}
+  .timeline{margin-left:.5rem;padding-left:1.25rem}
+  .certificate-image{height:180px}
+  /* layar sentuh: overlay sertifikat selalu tampil tipis, tidak bergantung hover */
+  .certificate-overlay{opacity:1;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 60%);backdrop-filter:none;align-items:flex-end;padding-bottom:.75rem}
+}
+@media (max-width:480px){
+  .input{font-size:16px} /* cegah auto-zoom iOS */
+  .text-3xl{font-size:1.875rem}
+  .text-4xl{font-size:2.25rem}
+}
+@media (hover:none){.card:hover,.contact-card:hover,.pill:hover,.btn-ghost:hover{transform:none}.certificate-card:hover .certificate-image{transform:none}}
+
+@media (prefers-contrast:high){.card,.pill,.input{border-color:rgba(255,255,255,.3)}}
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important;scroll-behavior:auto!important}
+  .animate-float,.animate-glow,.animate-fadeInUp,.animate-fadeInLeft,.animate-fadeInRight{animation:none}
+}
+@media print{
+  .sticky,#menuBtn,#mobileMenu,#themeToggle{display:none!important}
+  body{background:#fff!important;color:#000!important}
+  .card,.contact-card{border:1px solid #ccc!important;background:#fff!important}
 }
 
-.backdrop-blur-support {
-  backdrop-filter: blur(10px);
-  -webkit-backdrop-filter: blur(10px);
-}
-
-/* Smooth scrolling for older browsers */
-html {
-  scroll-behavior: smooth;
-}
-
-/* Utility Classes */
-.navlink {
-  @apply px-3 py-2 rounded-xl text-slate-300 hover:text-white hover:bg-white/5 transition-all duration-300;
-}
-
-.pill {
-  @apply rounded-xl bg-white/5 border border-white/10 px-2.5 py-1 transition-all duration-300 hover:bg-white/10 hover:scale-105;
-}
-
-.card {
-  @apply overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-700 shadow-soft transition-all duration-500 hover:shadow-2xl hover:scale-[1.02];
-}
-
-.card-media {
-  @apply h-36 w-full bg-[linear-gradient(120deg,rgba(34,211,238,.15),rgba(56,189,248,.15))] border-b border-white/10 transition-all duration-300;
-}
-
-.timeline {
-  @apply ml-4 mb-6 pl-6;
-}
-
-.timeline-dot {
-  @apply absolute -left-1.5 mt-2 h-3 w-3 rounded-full bg-accent-500 shadow-lg shadow-accent-500/30;
-}
-
-.contact-card {
-  @apply rounded-xl border border-white/10 bg-white/5 p-4 hover:bg-white/10 transition-all duration-300 hover:scale-[1.02] text-left;
-}
-
-.input {
-  @apply w-full rounded-xl border border-white/10 bg-ink-800/70 px-3 py-2 outline-none ring-0 placeholder:text-slate-500 focus:border-accent-500 transition-all duration-300 focus:ring-2 focus:ring-accent-500/20 resize-none;
-}
-
-.btn-ghost {
-  @apply inline-flex items-center gap-2 rounded-xl border border-white/10 px-3 py-1.5 text-slate-300 hover:bg-white/5 transition-all duration-300 hover:scale-105;
-}
-
-/* Certificate Cards */
-.certificate-card {
-  @apply overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-700 shadow-soft transition-all duration-500 hover:shadow-2xl hover:scale-[1.02];
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.5s ease, scale 0.5s ease;
-}
-
-.certificate-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.certificate-header {
-  @apply p-6 pb-0 flex items-start justify-between;
-}
-
-.certificate-badge {
-  @apply flex-shrink-0;
-}
-
-.certificate-btn {
-  @apply inline-flex items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-xs text-slate-300 hover:bg-white/5 transition-all duration-300 hover:scale-105;
-}
-
-/* Certificate Card Hover Effects */
-.certificate-card:hover .certificate-header {
-  @apply transform translate-y-[-2px];
-  transition: transform 0.3s ease;
-}
-
-.certificate-card:hover .certificate-btn {
-  @apply border-accent-500/30 text-accent-400;
-}
-.section-fade {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.section-fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.project-card {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.project-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Responsive Design Improvements */
-@media (max-width: 640px) {
-  .card-media {
-    height: 120px;
-  }
-  
-  .contact-card {
-    padding: 3rem 1rem;
-    text-align: center;
-  }
-  
-  .timeline {
-    margin-left: 1rem;
-    padding-left: 1.5rem;
-  }
-  
-  .timeline-dot {
-    left: -0.5rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .input {
-    font-size: 16px; /* Prevents zoom on iOS */
-  }
-  
-  .text-3xl {
-    font-size: 1.875rem;
-  }
-  
-  .text-4xl {
-    font-size: 2.25rem;
-  }
-}
-
-/* Loading State */
-.loading {
-  opacity: 0;
-}
-
-.loaded {
-  opacity: 1;
-  transition: opacity 0.3s ease-in;
-}
-
-/* Focus States for Accessibility */
-.navlink:focus,
-.btn-ghost:focus,
-.contact-card:focus,
-.input:focus,
-button:focus {
-  outline: 2px solid #22d3ee;
-  outline-offset: 2px;
-}
-
-/* High Contrast Mode Support */
-@media (prefers-contrast: high) {
-  .card {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-  
-  .pill {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-  
-  .input {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-}
-
-/* Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  
-  .animate-float,
-  .animate-glow,
-  .animate-fadeInUp,
-  .animate-fadeInLeft,
-  .animate-fadeInRight {
-    animation: none;
-  }
-}
-
-/* Print Styles */
-@media print {
-  .sticky,
-  #menuBtn,
-  #mobileMenu,
-  #themeToggle {
-    display: none !important;
-  }
-  
-  body {
-    background: white !important;
-    color: black !important;
-  }
-  
-  .card,
-  .contact-card {
-    border: 1px solid #ccc !important;
-    background: white !important;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(15, 20, 27, 0.5);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.5);
-}
-
-/* Certificate Cards */
-.certificate-card {
-  @apply overflow-hidden rounded-2xl border border-white/10 bg-gradient-to-b from-ink-800 to-ink-700 shadow-soft transition-all duration-500 hover:shadow-2xl hover:scale-[1.02];
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out, box-shadow 0.5s ease, scale 0.5s ease;
-}
-
-.certificate-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.certificate-image-container {
-  @apply relative overflow-hidden;
-}
-
-.certificate-image {
-  @apply transition-transform duration-500;
-}
-
-.certificate-overlay {
-  @apply absolute inset-0 bg-black/60 backdrop-blur-sm opacity-0 transition-all duration-300 flex items-center justify-center;
-}
-
-.certificate-card:hover .certificate-overlay {
-  opacity: 1;
-}
-
-.certificate-card:hover .certificate-image {
-  transform: scale(1.1);
-}
-
-.certificate-overlay-content {
-  @apply flex flex-col items-center gap-2 text-center;
-}
-
-.certificate-btn {
-  @apply inline-flex items-center gap-1 rounded-lg border border-white/10 px-2 py-1 text-xs text-slate-300 hover:bg-white/5 transition-all duration-300 hover:scale-105;
-}
-
-/* Certificate Card Hover Effects */
-.certificate-card:hover .certificate-btn {
-  @apply border-accent-500/30 text-accent-400;
-}
-
-/* Modal Styles */
-#certificateModal {
-  opacity: 0;
-  transition: opacity 0.3s ease-in-out;
-}
-
-.section-fade {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.section-fade.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-.project-card {
-  opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s ease-out, transform 0.6s ease-out;
-}
-
-.project-card.visible {
-  opacity: 1;
-  transform: translateY(0);
-}
-
-/* Responsive Design Improvements */
-@media (max-width: 640px) {
-  .card-media {
-    height: 120px;
-  }
-  
-  .contact-card {
-    padding: 3rem 1rem;
-    text-align: center;
-  }
-  
-  .timeline {
-    margin-left: 1rem;
-    padding-left: 1.5rem;
-  }
-  
-  .timeline-dot {
-    left: -0.5rem;
-  }
-
-  .certificate-image {
-    height: 180px;
-  }
-}
-
-@media (max-width: 480px) {
-  .input {
-    font-size: 16px; /* Prevents zoom on iOS */
-  }
-  
-  .text-3xl {
-    font-size: 1.875rem;
-  }
-  
-  .text-4xl {
-    font-size: 2.25rem;
-  }
-}
-
-/* Loading State */
-.loading {
-  opacity: 0;
-}
-
-.loaded {
-  opacity: 1;
-  transition: opacity 0.3s ease-in;
-}
-
-/* Focus States for Accessibility */
-.navlink:focus,
-.btn-ghost:focus,
-.contact-card:focus,
-.input:focus,
-button:focus {
-  outline: 2px solid #22d3ee;
-  outline-offset: 2px;
-}
-
-/* High Contrast Mode Support */
-@media (prefers-contrast: high) {
-  .card {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-  
-  .pill {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-  
-  .input {
-    border-color: rgba(255, 255, 255, 0.3);
-  }
-}
-
-/* Reduced Motion Support */
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-  
-  .animate-float,
-  .animate-glow,
-  .animate-fadeInUp,
-  .animate-fadeInLeft,
-  .animate-fadeInRight {
-    animation: none;
-  }
-}
-
-/* Print Styles */
-@media print {
-  .sticky,
-  #menuBtn,
-  #mobileMenu,
-  #themeToggle {
-    display: none !important;
-  }
-  
-  body {
-    background: white !important;
-    color: black !important;
-  }
-  
-  .card,
-  .contact-card {
-    border: 1px solid #ccc !important;
-    background: white !important;
-  }
-}
-
-/* Custom scrollbar */
-::-webkit-scrollbar {
-  width: 8px;
-}
-
-::-webkit-scrollbar-track {
-  background: rgba(15, 20, 27, 0.5);
-}
-
-::-webkit-scrollbar-thumb {
-  background: rgba(34, 211, 238, 0.3);
-  border-radius: 4px;
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background: rgba(34, 211, 238, 0.5);
-}
+::-webkit-scrollbar{width:8px}
+::-webkit-scrollbar-track{background:rgba(15,20,27,.5)}
+::-webkit-scrollbar-thumb{background:rgba(34,211,238,.3);border-radius:4px}
+::-webkit-scrollbar-thumb:hover{background:rgba(34,211,238,.5)}

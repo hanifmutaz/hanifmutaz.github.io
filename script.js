@@ -1,15 +1,12 @@
+document.documentElement.classList.add('js');
+
 // DOM Content Loaded
 document.addEventListener('DOMContentLoaded', function() {
   // Initialize all functions
-  initMobileMenu();
-  initScrollAnimations();
-  initSmoothScrolling();
-  initThemeToggle();
-  initCounters();
-  initFormHandling();
-  initCertificateHandlers();
-  initCertificateModal();
-  setCurrentYear();
+  [initMobileMenu, initScrollAnimations, initSmoothScrolling, initThemeToggle, initCounters,
+   initFormHandling, initCertificateHandlers, initCertificateModal, setCurrentYear].forEach(function (fn) {
+    try { fn(); } catch (err) { console.error(fn.name + ' failed:', err); }
+  });
   
   // Add loading state
   document.body.classList.add('loaded');
@@ -53,6 +50,15 @@ function initMobileMenu() {
         menuBtn.setAttribute('aria-expanded', 'false');
       });
     });
+
+    // Reset menu saat layar kembali ke desktop
+    window.matchMedia('(min-width: 768px)').addEventListener('change', function (m) {
+      if (m.matches) {
+        mobileMenu.classList.add('hidden');
+        menuIcon.style.transform = 'rotate(0deg)';
+        menuBtn.setAttribute('aria-expanded', 'false');
+      }
+    });
   }
 }
 
@@ -64,6 +70,12 @@ function initScrollAnimations() {
     rootMargin: '0px 0px -50px 0px'
   };
   
+  const animatedSelector = '.section-fade, .project-card, .certificate-card';
+  if (!('IntersectionObserver' in window)) {
+    document.querySelectorAll(animatedSelector).forEach(el => el.classList.add('visible'));
+    return;
+  }
+
   const observer = new IntersectionObserver(function(entries) {
     entries.forEach(entry => {
       if (entry.isIntersecting) {
@@ -73,7 +85,7 @@ function initScrollAnimations() {
   }, observerOptions);
   
   // Observe elements with animation classes
-  const animatedElements = document.querySelectorAll('.section-fade, .project-card, .certificate-card');
+  const animatedElements = document.querySelectorAll(animatedSelector);
   animatedElements.forEach(el => observer.observe(el));
   
   // Add staggered animation delay to project cards
@@ -95,15 +107,17 @@ function initSmoothScrolling() {
   
   navLinks.forEach(link => {
     link.addEventListener('click', function(e) {
+      const targetId = this.getAttribute('href');
+      if (targetId === '#') { e.preventDefault(); return; }
+      let targetElement = null;
+      try { targetElement = document.querySelector(targetId); } catch (_) { return; }
+      if (!targetElement) return;
       e.preventDefault();
       
-      const targetId = this.getAttribute('href');
-      if (targetId === '#') return;
-      const targetElement = document.querySelector(targetId);
-      
       if (targetElement) {
-        const headerHeight = document.querySelector('header').offsetHeight;
-        const targetPosition = targetElement.offsetTop - headerHeight - 20;
+        const header = document.querySelector('header');
+        const headerHeight = header ? header.offsetHeight : 0;
+        const targetPosition = targetElement.getBoundingClientRect().top + window.scrollY - headerHeight - 20;
         
         window.scrollTo({
           top: targetPosition,
@@ -124,14 +138,15 @@ function initSmoothScrolling() {
 function initThemeToggle() {
   const root = document.documentElement;
   const themeBtn = document.getElementById('themeToggle');
-  const THEME_KEY = 'afif-theme';
+  const THEME_KEY = 'hm-theme';
   
   if (!themeBtn) return;
   
   // Get initial theme
   const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-  const saved = localStorage.getItem(THEME_KEY);
-  const isDark = saved ? saved === 'dark' : prefersDark || true;
+  let saved = null;
+  try { saved = localStorage.getItem(THEME_KEY); } catch (_) {}
+  const isDark = saved ? saved === 'dark' : prefersDark;
   
   // Apply initial theme
   applyTheme(isDark);
@@ -142,7 +157,7 @@ function initThemeToggle() {
     const newTheme = !currentlyDark;
     
     applyTheme(newTheme);
-    localStorage.setItem(THEME_KEY, newTheme ? 'dark' : 'light');
+    try { localStorage.setItem(THEME_KEY, newTheme ? 'dark' : 'light'); } catch (_) {}
     
     // Add click animation
     this.style.transform = 'scale(0.95)';
@@ -183,7 +198,8 @@ function initCounters() {
 }
 
 function animateCounter(element) {
-  const target = parseInt(element.textContent);
+  const target = parseInt(element.textContent, 10);
+  if (!Number.isFinite(target) || target <= 0) return;
   let current = 0;
   const increment = target / 30; // 30 frames
   
@@ -206,6 +222,7 @@ function initCertificateModal() {
   const closeModal = document.getElementById('closeModal');
   const closeModalBtn = document.getElementById('closeModalBtn');
   const downloadBtn = document.getElementById('downloadBtn');
+  if (!modal || !modalImage || !modalTitle) return;
 
   // Certificate view buttons
   const viewBtns = document.querySelectorAll('.certificate-view-btn');
@@ -258,8 +275,8 @@ function initCertificateModal() {
     }, 300);
   }
 
-  closeModal.addEventListener('click', closeModalFunc);
-  closeModalBtn.addEventListener('click', closeModalFunc);
+  closeModal?.addEventListener('click', closeModalFunc);
+  closeModalBtn?.addEventListener('click', closeModalFunc);
   
   // Close on backdrop click
   modal.addEventListener('click', function(e) {
@@ -279,7 +296,8 @@ function initCertificateModal() {
   downloadBtn?.addEventListener('click', function() {
     const link = document.createElement('a');
     link.href = modalImage.src;
-    link.download = modalTitle.textContent + '.jpg';
+    const ext = (modalImage.src.split('?')[0].match(/\.(jpe?g|png|webp|pdf)$/i) || ['', 'jpg'])[1];
+    link.download = modalTitle.textContent.trim().replace(/[\\/:*?"<>|]+/g, '-') + '.' + ext;
     link.click();
     
     showNotification('Certificate download started!', 'success');
@@ -301,11 +319,8 @@ function initCertificateHandlers() {
       const certificateTitle = certificateCard.querySelector('h3').textContent;
       
       if (action === 'verify') {
-        showNotification(`Verifying ${certificateTitle}...`, 'info');
-        // Simulate verification process
-        setTimeout(() => {
-          showNotification('Verification link is not available.', 'info');
-        }, 2000);
+        // Tidak ada simulasi "verifying": tampilkan status apa adanya
+        showNotification(`Link verifikasi untuk ${certificateTitle} belum tersedia.`, 'info');
       }
       
       // Add click animation
@@ -354,7 +369,9 @@ function initFormHandling() {
       e.preventDefault();
       showNotification('Mohon isi semua field yang diperlukan', 'error');
     } else {
-      showNotification('Pesan berhasil dikirim!', 'success');
+      // Jangan klaim "berhasil" sebelum ada respons dari layanan form.
+      // GitHub Pages statis: pakai action mailto: atau layanan form (Formspree, dsb.).
+      showNotification('Mengirim pesan…', 'info');
     }
   });
 }
@@ -473,13 +490,4 @@ function setCurrentYear() {
 // Error handling
 window.addEventListener('error', function(e) {
   console.error('Portfolio error:', e.error);
-});
-
-// Performance monitoring
-window.addEventListener('load', function() {
-  // Log load time for debugging
-  if (window.performance && window.performance.timing) {
-    const loadTime = window.performance.timing.loadEventEnd - window.performance.timing.navigationStart;
-    console.log('Portfolio loaded in:', loadTime + 'ms');
-  }
 });
