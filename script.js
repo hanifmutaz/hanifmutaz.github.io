@@ -98,6 +98,7 @@ function initSmoothScrolling() {
       e.preventDefault();
       
       const targetId = this.getAttribute('href');
+      if (targetId === '#') return;
       const targetElement = document.querySelector(targetId);
       
       if (targetElement) {
@@ -275,7 +276,7 @@ function initCertificateModal() {
   });
 
   // Download functionality
-  downloadBtn.addEventListener('click', function() {
+  downloadBtn?.addEventListener('click', function() {
     const link = document.createElement('a');
     link.href = modalImage.src;
     link.download = modalTitle.textContent + '.jpg';
@@ -303,7 +304,7 @@ function initCertificateHandlers() {
         showNotification(`Verifying ${certificateTitle}...`, 'info');
         // Simulate verification process
         setTimeout(() => {
-          showNotification('Certificate verified successfully!', 'success');
+          showNotification('Verification link is not available.', 'info');
         }, 2000);
       }
       
