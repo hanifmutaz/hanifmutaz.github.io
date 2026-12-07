@@ -1,4 +1,108 @@
 
+// Source-grounded project narratives (GitHub source review: 2026-12-07).
+// Deliberately separate implemented features from verified production outcomes.
+// This overlay keeps legacy project IDs and routes stable for existing links.
+queueMicrotask(() => {
+  if (typeof projects === 'undefined') return;
+  const revisions = {
+    'preventive-maintenance-monitoring': {
+      title: 'Preventive Maintenance Monitoring — Web',
+      category: 'Manufacturing',
+      kind: 'FEATURED / PREVENTIVE MAINTENANCE',
+      desc: 'Full-stack maintenance management for PM Part and PM Line, integrating ConMas production counters with scheduling, history, inventory and controlled access.',
+      problem: 'Rekap shot count lintas Change List, PM mingguan dan bulanan, histori penggantian serta stok spare part memerlukan data konsisten dan pengawasan tanpa pekerjaan manual berulang.',
+      approach: 'React 18 + Vite frontend, Node.js/Express API berlapis (routes, controllers, services, SQL), PostgreSQL dan ConMas read-only adapter. Scheduler menangani sinkronisasi produksi dan perhitungan poin PM; autentikasi memakai HttpOnly cookie dan izin per fitur.',
+      features: [
+        'PM Part: counter lintas CL, status OK / WARNING / DANGER, estimasi jatuh tempo',
+        'PM Line: jadwal weekly / monthly, poin akumulasi, dan histori pelaksanaan',
+        'Integrasi ConMas melalui koneksi read-only dan scheduled synchronization',
+        'Inventory: mutasi stok, reorder point, safety stock, dan supplier',
+        'Master data & CL mapping, import massal, serta laporan dan ekspor',
+        'Approval pengguna, role & permission granular, audit log, notifikasi dan backup'
+      ],
+      stack: ['React', 'Vite', 'Tailwind CSS', 'Node.js', 'Express', 'PostgreSQL', 'ConMas', 'Docker'],
+      result: 'Repo memuat implementasi PM Part/Line, inventory, sinkronisasi ConMas, kontrol akses, backup dan CI. Status go-live, jumlah pengguna serta penghematan waktu operasional belum diverifikasi secara independen.',
+      repo: 'https://github.com/hanifmutaz/MonitoringPMReskin'
+    },
+    'production-dashboard-production-department': {
+      title: 'Production Dashboard — Production Department',
+      kind: 'FEATURED / MULTI-LOCATION PRODUCTION ANALYTICS',
+      desc: 'Production performance dashboard spanning locations with Plan vs Actual, Bekidoritsu, line-level analysis, Stop Time and flexible reporting built around ConMas i-Reporter data.',
+      problem: 'Tim produksi memerlukan ringkasan kinerja antar-lokasi dan per-line dari laporan ConMas yang tidak selalu lengkap. Akses tiap lokasi harus dibatasi pada backend tanpa mengganggu konsolidasi untuk tim pusat.',
+      approach: 'React + TypeScript, Express/Node.js API dan PostgreSQL dengan domain logic untuk validasi laporan, shift, perhitungan agregat, isolasi lokasi dan proses ekspor. Data ConMas dibaca melalui akses database read-only dan mapping kolom.',
+      features: [
+        'Executive performance: Plan vs Actual, Gap, Bekidoritsu, lokasi dan ranking',
+        'Monitoring Output per Line: tren harian/bulanan, detail shift dan analisis penyebab',
+        'Stop Time / breakdown dan pelaporan berdasarkan kategori masalah',
+        'Export Data Builder serta laporan produksi terfilter',
+        'Scope akses lokasi (Hirose / subcont), akun dan approval administrator',
+        'Validasi report produksi, aturan shift, data quality dan pengujian otomatis'
+      ],
+      stack: ['React', 'TypeScript', 'Node.js', 'Express', 'PostgreSQL', 'ConMas'],
+      result: 'Repo memiliki laporan pengujian browser dan unit/integrasi dalam lingkungan simulasi. Hasil rollout, akurasi data pabrik riil dan angka manfaat operasional harus dikonfirmasi sebelum ditampilkan sebagai pencapaian terukur.',
+      repo: 'https://github.com/hanifmutaz/Production-Dashboard-PD'
+    },
+    'production-dashboard-molding': {
+      title: 'Production Dashboard — Section Molding',
+      kind: 'FEATURED / MACHINE MONITORING & IPAD KIOSK',
+      desc: 'Machine-level production monitoring for Molding with responsive landscape iPad kiosk, KPIs, output, stop-time information and ConMas-based data-quality indicators.',
+      problem: 'Monitoring tiap mesin membutuhkan informasi operator, produk, shift, output dan downtime yang mudah dibaca pada layar iPad di area produksi; data yang tidak tersedia tidak boleh tampil seolah bernilai nol.',
+      approach: 'Modular monolith: React/TypeScript Vite SPA, Express/TypeScript API, PostgreSQL application database, typed contracts, read-only ConMas integration, reusable design tokens dan test visual.',
+      features: [
+        'Machine Detail dengan tampilan output, KPI, operator, produk dan shift',
+        'Kiosk mode iPad landscape per mesin, termasuk kebutuhan ukuran iPad berbeda',
+        'Stop Time, monitoring produksi, utilisasi dan status/quality data',
+        'Master data, role, user management, settings dan audit',
+        'Indikator data stale atau sumber tidak tersedia, bukan angka produksi palsu',
+        'Pengujian domain, security dan visual parity disiapkan di repository'
+      ],
+      stack: ['React', 'TypeScript', 'Vite', 'Express', 'PostgreSQL', 'ConMas', 'Playwright'],
+      result: 'Kode dan rangkaian pengujian sudah tersedia di repo. README masih meminta verifikasi npm run verify pada mesin owner; bukti UAT iPad fisik dan hasil produksi nyata belum disertakan.',
+      repo: 'https://github.com/hanifmutaz/Dashboard-Productions-Molding'
+    },
+    'ipad-asset-management-system': {
+      title: 'iPad Asset Management System',
+      category: 'Internal Tools',
+      kind: 'FEATURED / DEVICE LIFECYCLE & ACCESS POLICY',
+      desc: 'Centralized internal system for iPad inventory, device assignment, transfer/reset, accessories, configuration guides, i-Reporter accounts and audited credential access.',
+      problem: 'Informasi iPad produksi tersebar di berbagai lokasi/departemen: identitas, pemegang, akses i-Reporter, kelengkapan, perubahan lokasi dan histori konfigurasi sulit ditelusuri secara konsisten.',
+      approach: 'React + TypeScript web app dan Express/TypeScript API dengan PostgreSQL. Hak akses berdasarkan role dan department ditegakkan di API; credential terenkripsi dengan AES-256-GCM, sesi terkelola, audit dan konfirmasi ulang pada tindakan sensitif.',
+      features: [
+        'Inventory perangkat: INA No, serial, lokasi, department, section, pengguna dan peruntukan',
+        'Detail device: info, teknis, credential, konfigurasi, tiket dan riwayat',
+        'Kelengkapan device: kepala charger, kabel, box dan garansi',
+        'Penamaan device otomatis berbasis lokasi/tahun/nomor urut',
+        'Mutasi/transfer dan workflow reset dengan panduan konfigurasi bersyarat',
+        'Role terpisah, department scope, audit akses dan Screen Time access justification'
+      ],
+      stack: ['React', 'TypeScript', 'Vite', 'Node.js', 'Express', 'PostgreSQL', 'RBAC'],
+      result: 'Repo memuat alur asset lifecycle dan kontrol akses credential; tidak ada metrik penurunan kehilangan aset atau efisiensi yang terverifikasi. Detail perangkat serta credential tidak ditampilkan pada portfolio publik.',
+      repo: 'https://github.com/hanifmutaz/assetIpad'
+    }
+  };
+  Object.entries(revisions).forEach(([id, values]) => {
+    const project = projects.find(item => item.id === id);
+    if (project) Object.assign(project, values);
+  });
+  // Preserve existing routes but surface all four source-reviewed projects first.
+  const featuredOrder = [
+    'production-dashboard-production-department',
+    'preventive-maintenance-monitoring',
+    'production-dashboard-molding',
+    'ipad-asset-management-system'
+  ];
+  projects.sort((a, b) => {
+    const ai = featuredOrder.indexOf(a.id), bi = featuredOrder.indexOf(b.id);
+    return (ai < 0 ? 1000 : ai) - (bi < 0 ? 1000 : bi);
+  });
+  if (typeof searchable !== 'undefined') {
+    searchable.forEach(item => {
+      const project = projects.find(p => item.href === '#/project/' + p.id);
+      if (project) item.label = project.title;
+    });
+  }
+  if (typeof router === 'function') router();
+});
 const projects=[
 {id:'production-dashboard-production-department',title:'Production Dashboard — Production Department',category:'Manufacturing',kind:'FEATURED / MANUFACTURING ANALYTICS',desc:'Consolidated production monitoring across locations, with Plan vs Actual, line performance, reporting, and location-based access.',problem:'Tim membutuhkan ringkasan output produksi lintas lokasi tanpa membuka laporan ConMas satu per satu. Validitas report dan batas akses lokasi harus konsisten.',approach:'React + TypeScript UI, Node.js API, PostgreSQL, dan integrasi ConMas i-Reporter. Validasi flag produksi, isolasi lokasi di API, dan export builder.',features:['Executive KPI: Plan, Actual, Gap dan Bekidoritsu','Monitoring Output per Line dan breakdown stop time','Location-based RBAC dan validasi laporan','Export Data Builder dan reporting historis','Automated regression testing'],stack:['React','TypeScript','Node.js','PostgreSQL','ConMas'],year:'2026',result:'78 automated tests dilaporkan lulus pada refactor; hasil produksi dan status rollout lintas lokasi perlu verifikasi.',num:'01',type:'dashboard',repo:'https://github.com/hanifmutaz/Production-Dashboard-PD'},
 {id:'production-dashboard-molding',title:'Production Dashboard — Molding',category:'Manufacturing',kind:'MACHINE MONITORING',desc:'Machine-level KPI dashboard connected to ConMas with responsive iPad landscape kiosk.',problem:'Informasi per mesin dan stop time perlu mudah dibaca di shopfloor menggunakan iPad landscape dengan ukuran layar berbeda.',approach:'Responsive kiosk monitoring per mesin, backend metrics dan integrasi data ConMas, dengan indikator kualitas dan kesegaran data.',features:['Dashboard KPI per mesin','Operator, produk, shift dan stop time','Responsive iPad landscape kiosk','Monitoring kualitas dan kesegaran data','Role dan access management'],stack:['React','TypeScript','Node.js','PostgreSQL','ConMas'],year:'2026',result:'Prototype dan aplikasi monitoring tersedia; hasil terukur belum dicantumkan.',num:'02',type:'molding',repo:'https://github.com/hanifmutaz/Dashboard-Productions-Molding'},
