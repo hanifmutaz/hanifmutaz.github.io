@@ -34,7 +34,7 @@ function projectPage(p) {
 <meta property="og:image" content="${SITE}/assets/og-cover.png"><meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="/assets/favicon.png" type="image/png"><link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <style>${css}</style></head><body><div class="wrap">
-<div class="top"><a class="brand" href="/"><img src="/assets/logo-hm.webp" alt="" width="32" height="32" style="border-radius:8px;vertical-align:middle;margin-right:8px">HM<b>.</b> Engineering</a><a href="/#/projects">All projects</a></div>
+<div class="top"><a class="brand" href="/"><img src="/assets/logo-hm.webp" alt="" width="36" height="36" style="border-radius:9px;vertical-align:middle;margin-right:10px">Engineering</a><a href="/#/projects">All projects</a></div>
 <main><span class="eyebrow">${esc(p.kind)} / ${esc(p.year)}</span><h1>${esc(p.title)}</h1>
 <p class="lead">${esc(p.desc)}</p>
 ${p.usageStatus ? `<span class="status">${esc(p.usageStatus)}</span>` : ''}

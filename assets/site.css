@@ -157,5 +157,5 @@ a:hover, .textlink:hover, .back:hover, .hub-link:hover { text-decoration:none!im
 @media(prefers-reduced-motion:reduce){.project-usage,.cert-preview{transition:none}}
 
 /* HM monogram (from img/hm.jpg) */
-.brand{display:inline-flex;align-items:center;gap:10px}.brand-logo{width:36px;height:36px;border-radius:9px;display:block;flex:none;border:1px solid var(--line)}
+.brand{display:inline-flex;align-items:center;gap:10px}.brand-logo{width:40px;height:40px;border-radius:10px;display:block;flex:none;border:1px solid var(--line)}
 .avatar img{width:100%;height:100%;object-fit:cover;display:block}
