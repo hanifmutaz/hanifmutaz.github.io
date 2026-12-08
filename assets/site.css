@@ -139,3 +139,12 @@ body { overflow-x: clip; }
 .lightbox-content p {font-size:12px;margin:12px 5px 3px}
 @media(max-width:690px){.project-gallery{grid-template-columns:1fr}.gallery-tile:first-child{grid-column:auto}.gallery-caption{padding:15px}.gallery-image{aspect-ratio:4/3}}
 @media(prefers-reduced-motion:reduce){.project-cover .project-shot,.gallery-tile{transition:none!important}.workcard:hover .project-cover .project-shot{transform:none}}
+
+/* Portfolio: natural hover and localized navigation. */
+a:hover, .textlink:hover, .back:hover, .hub-link:hover { text-decoration:none!important; }
+.language-switch{display:inline-flex;align-items:center;gap:2px;padding:3px;border-radius:10px;border:1px solid var(--line2);background:#101c27;flex-shrink:0}
+.lang-choice{min-height:34px;min-width:36px;padding:5px 8px;color:var(--muted);font-size:12px;font-weight:800;border:0;border-radius:7px;background:transparent;transition:background-color .15s,color .15s}
+.lang-choice:hover{color:var(--fg);background:#263746}
+.lang-choice[aria-pressed="true"]{background:var(--cyan);color:#071b21}
+@media(max-width:480px){.language-switch{margin-left:auto}.lang-choice{min-height:36px;min-width:37px;padding:5px}.navright{gap:5px}}
+@media(prefers-reduced-motion:reduce){.lang-choice{transition:none}}
