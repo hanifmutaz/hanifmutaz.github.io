@@ -1,0 +1,9 @@
+{
+  "name": "hanifmutaz-github-io",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node tools/build-static.mjs",
+    "check": "node --check assets/site.js && node --check assets/i18n.js"
+  }
+}

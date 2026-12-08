@@ -96,7 +96,7 @@ const HM_I18N = (() => {
     'EXPLORE / DOCUMENT / VALIDATE':'EKSPLORASI / DOKUMENTASI / VALIDASI','An engineering playground.':'Ruang eksperimen engineering.',
     'Each lab records objectives, environments, key steps, and what was learned, not simply a list of tools.':'Setiap eksperimen mencatat tujuan, lingkungan, langkah penting, dan hasil pembelajaran; bukan hanya daftar tools.',
     'Explore lab ↗':'Buka eksperimen ↗','Lab principles.':'Prinsip eksperimen.',
-    '← Back to MyLab':'← Kembali ke MyLab','Lab scope':'Cakupan eksperimen','Documentation plan':'Rencana dokumentasi',
+    '← Back to MyLab':'← Kembali ke MyLab','Lab scope':'Cakupan eksperimen','Documentation format':'Format dokumentasi','Documentation plan':'Rencana dokumentasi',
     'Objective → Environment → Configuration → Verification → Troubleshooting → Lessons learned.':'Tujuan → Lingkungan → Konfigurasi → Verifikasi → Troubleshooting → Pembelajaran.',
     'Detailed commands and sanitized screenshots can be added to the published lab article.':'Perintah teknis dan screenshot yang sudah disensor dapat ditambahkan ke artikel.',
     'This is a design-complete case-study template. Configuration logs, topology images and result captures are not invented.':'Halaman ini masih template studi kasus. Log, topologi, dan hasil pengujian tidak dibuat-buat.',
@@ -176,7 +176,7 @@ const HM_I18N = (() => {
     'In development (confirmed by author)':'Dalam pengembangan (konfirmasi pemilik)',
     'Operational status is supplied by the portfolio owner. Numerical impact is not claimed without supporting records.':'Status penggunaan berdasarkan konfirmasi pemilik portofolio. Dampak angka tidak diklaim tanpa bukti.',
     'I build web applications for manufacturing workflows, with a focus on production reporting, data integration, preventive maintenance and internal tools.':'Saya mengembangkan aplikasi web untuk proses manufaktur, terutama monitoring produksi, integrasi data, preventive maintenance, dan aplikasi internal.',
-    'Software development work with the Kaizen Team in the Production Department at PT Hirose Electric Indonesia. Project experience includes internal dashboards, ConMas i-Reporter data integration, preventive maintenance and operational workflow improvements. The portfolio does not represent a formal HR job title.':'Pengembangan perangkat lunak bersama Tim Kaizen di Departemen Produksi PT Hirose Electric Indonesia. Proyek mencakup dashboard internal, integrasi ConMas i-Reporter, preventive maintenance, dan perbaikan proses kerja.',
+    'System Owner for the ConMas production digitalization platform, supporting Hirose Indonesia and two partner subcontractor sites.':'System Owner untuk platform digitalisasi produksi ConMas, mendukung Hirose Indonesia dan dua site subkontraktor mitra.','Screenshots will be published once they have been cleared for release.':'Screenshot akan dipublikasikan setelah lolos pemeriksaan untuk rilis.','Software development work with the Kaizen Team in the Production Department at PT Hirose Electric Indonesia. Project experience includes internal dashboards, ConMas i-Reporter data integration, preventive maintenance and operational workflow improvements. The portfolio does not represent a formal HR job title.':'Pengembangan perangkat lunak bersama Tim Kaizen di Departemen Produksi PT Hirose Electric Indonesia. Proyek mencakup dashboard internal, integrasi ConMas i-Reporter, preventive maintenance, dan perbaikan proses kerja.',
     'Experience with software development and operational processes, based on project work and previous activities.':'Pengalaman pengembangan perangkat lunak dan proses operasional melalui proyek serta kegiatan sebelumnya.',
     '2026 / PROJECT EXPERIENCE':'2026 / PENGALAMAN PROYEK',
     'Kaizen Team, Production Department':'Tim Kaizen, Departemen Produksi',
@@ -249,11 +249,10 @@ const HM_I18N = (() => {
       searchable.splice(0,searchable.length,
         ...bound.projects.map(p=>({label:p.title,href:'#/project/'+p.id,group:'PROJECT'})),
         ...bound.labs.map(l=>({label:l.name,href:'#/lab/'+l.id,group:'LAB'})),
-        ...bound.notes.map(n=>({label:n.title,href:'#/note/'+n.id,group:'NOTE'})),
-        ...['Projects','MyLab','Journal','Tools','About','Contact'].map((x,i)=>({label:lang==='id'?(ui[x]||x):x,href:'#/'+['projects','lab','notes','tools','about','contact'][i],group:'PAGE'})));
+        ...['Projects','MyLab','Tools','About','Contact'].map((x,i)=>({label:lang==='id'?(ui[x]||x):x,href:'#/'+['projects','lab','tools','about','contact'][i],group:'PAGE'})));
     }
     // Navbar/footer are persistent, so reset to original strings before translating.
-    const navLabels=['Home','Projects','MyLab','Journal','Tools','About'];
+    const navLabels=['Home','Projects','MyLab','Tools','About'];
     document.querySelectorAll('[data-nav]').forEach((el,i)=>{el.textContent=navLabels[i]});
     const searchTrigger=document.querySelector('.searchtrigger');
     if(searchTrigger)searchTrigger.innerHTML='Search <span class="kbd">Ctrl K</span>';
