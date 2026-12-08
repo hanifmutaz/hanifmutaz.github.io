@@ -148,3 +148,10 @@ a:hover, .textlink:hover, .back:hover, .hub-link:hover { text-decoration:none!im
 .lang-choice[aria-pressed="true"]{background:var(--cyan);color:#071b21}
 @media(max-width:480px){.language-switch{margin-left:auto}.lang-choice{min-height:36px;min-width:37px;padding:5px}.navright{gap:5px}}
 @media(prefers-reduced-motion:reduce){.lang-choice{transition:none}}
+
+/* Portfolio audit: status indicators and existing public certificate previews. */
+.project-usage{display:inline-flex;align-items:center;width:max-content;max-width:100%;margin:8px 0 1px;padding:4px 9px;border:1px solid var(--line2);border-radius:999px;font-size:11px;line-height:1.35;font-weight:700;color:var(--cyan);background:#122330}
+.cert-preview{display:block;width:100%;aspect-ratio:16/10;object-fit:contain;background:#101923;border-radius:9px;margin-bottom:14px;border:1px solid var(--line)}
+.cert a{display:block;text-decoration:none}
+.cert a:hover,.cert a:focus-visible{text-decoration:none}
+@media(prefers-reduced-motion:reduce){.project-usage,.cert-preview{transition:none}}
